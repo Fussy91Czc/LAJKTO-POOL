@@ -1,0 +1,42 @@
+# Pearl (PRL) mining pool
+
+**Operator:** LAJKTO POOL  
+[FAIR PAY dashboard](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en) · [SOLO dashboard](https://lajkto.eu/pool/prl/?mode=solo&lang=en) · [API reference](API.md)
+
+## Mining modes
+
+| Mode | Stratum URL | Fee | Minimum payout |
+|---|---|---:|---|
+| FAIR PAY | `stratum+tcp://lajkto.eu:34100` | 5% | 0.5 PRL |
+| SOLO | `stratum+tcp://lajkto.eu:34110` | 0.25% | Direct block payment; no FAIR PAY payout threshold |
+
+### FAIR PAY (policy v0.7.0)
+
+- 85% of the actual block reward is divided equally among eligible wallets.
+- 10% goes to the actual finder; an eligible finder receives both the equal share and the finder bonus.
+- 5% funds the pool. The pool covers network payout fees from its own share.
+- Eligibility: at least 15 TH/s and 60 minutes of verified active mining; interruptions up to 120 seconds are tolerated under the rules.
+- With no eligible wallets, the 85% portion stays in reserve under the policy.
+- 100 confirmations for reward maturity; minimum payment 0.5 PRL.
+
+FAIR PAY is voluntary, not a guarantee of higher mining income. Additional hashrate can increase the expected frequency of finder bonuses. Use one active FAIR PAY wallet per participant under the intended policy; do not assume wallet/physical-GPU identity enforcement is proven merely from the public statistics.
+
+### SOLO (policy v0.7.1)
+
+99.75% of the valid block reward goes directly to the finder; 0.25% goes to the pool. The fee is rounded down to the smallest native unit. Reward spendability requires 100 confirmations. No FAIR PAY qualification threshold applies to SOLO. Its statistics and rewards are tracked separately.
+
+## APIs and miner connections
+
+- [FAIR PAY statistics JSON](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en)
+- [SOLO statistics JSON](https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en)
+- [FAIR PAY rules and dashboard](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en#rules)
+- [Blocks](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en#blocks) · [Payouts](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en#payouts)
+
+| HiveOS profile | FAIR PAY | SOLO |
+|---|---|---|
+| SRBMiner | [JSON](https://lajkto.eu/pool/hiveos/lajkto-prl-fairpay.json) | [JSON](https://lajkto.eu/pool/hiveos/lajkto-prl-solo.json) |
+| ForgeMiner | [JSON](https://lajkto.eu/pool/hiveos/lajkto-prl-fairpay-forgeminer.json) | [JSON](https://lajkto.eu/pool/hiveos/lajkto-prl-solo-forgeminer.json) |
+
+The public API reports both modes, including readiness, fees, wallet and worker counts, native hashrate metrics and block/payment statistics. It retains a development status field; integrations must read readiness and current statistics rather than inferring that all production payout paths have been proven by a real block. No dedicated normalized listing endpoint with verified CORS has yet been published.
+
+[API reference](API.md) · [All pools](../README.md)

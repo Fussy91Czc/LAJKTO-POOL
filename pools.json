@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0.0",
+  "operator": "LAJKTO POOL",
+  "website": "https://lajkto.eu/pool/",
+  "verified_date": "2026-11-29",
+  "configuration_snapshot": true,
+  "live_metrics_in_manifest": false,
+  "recommended_poll_seconds": 30,
+  "pools": [
+    {
+      "ticker": "ABRS",
+      "algorithm": "KAWPOW",
+      "documentation": "ABRS/README.md",
+      "api_documentation": "ABRS/API.md",
+      "website": "https://lajkto.eu/pool/",
+      "modes": [
+        {
+          "name": "PROP",
+          "fee_percent": 3,
+          "minimum_payout": 10,
+          "ports": [
+            3333
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:3333"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-abrs-prop.json"
+          ]
+        },
+        {
+          "name": "SOLO",
+          "fee_percent": 2,
+          "minimum_payout": 10,
+          "ports": [
+            3334
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:3334"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-abrs-solo.json"
+          ]
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://lajkto.eu/pool/abrs-stats.php",
+          "kind": "directory",
+          "cors_verified": true
+        },
+        {
+          "url": "https://lajkto.eu/pool/api.php?coin=abrs&type=pool",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "PROP"
+        },
+        {
+          "url": "https://lajkto.eu/pool/api.php?coin=abrs&type=solo",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "SOLO"
+        }
+      ]
+    },
+    {
+      "ticker": "LKCT",
+      "algorithm": "RandomX",
+      "documentation": "LKCT/README.md",
+      "api_documentation": "LKCT/API.md",
+      "website": "https://lajkto.eu/pool/lkct.php",
+      "modes": [
+        {
+          "name": "PPLNS",
+          "fee_percent": 3,
+          "minimum_payout": 20,
+          "ports": [
+            4450,
+            4452
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:4450",
+            "stratum+tcp://lajkto.eu:4452"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-lkct-pplns.json"
+          ]
+        },
+        {
+          "name": "SOLO",
+          "fee_percent": 2,
+          "minimum_payout": 20,
+          "ports": [
+            4451
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:4451"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-lkct-solo.json"
+          ]
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://lajkto.eu/pool/lkct-stats.php",
+          "kind": "directory",
+          "cors_verified": true
+        },
+        {
+          "url": "https://lajkto.eu/pool/lkct-live.php?mode=pool",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "PPLNS"
+        },
+        {
+          "url": "https://lajkto.eu/pool/lkct-live.php?mode=solo",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "SOLO"
+        }
+      ]
+    },
+    {
+      "ticker": "XMR",
+      "name": "MONERO",
+      "algorithm": "RandomX",
+      "documentation": "MONERO/README.md",
+      "api_documentation": "MONERO/API.md",
+      "website": "https://lajkto.eu/pool/xmr.php",
+      "modes": [
+        {
+          "name": "PPLNS",
+          "fee_percent": 3,
+          "minimum_payout": 0.01,
+          "ports": [
+            4444
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:4444"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-xmr-pplns.json"
+          ]
+        },
+        {
+          "name": "SOLO",
+          "fee_percent": 2,
+          "minimum_payout": 0.01,
+          "ports": [
+            4445
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:4445"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-xmr-solo.json"
+          ]
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://lajkto.eu/pool/xmr-data.php?type=pool&mode=pool",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "PPLNS"
+        },
+        {
+          "url": "https://lajkto.eu/pool/xmr-data.php?type=pool&mode=solo",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "SOLO"
+        }
+      ]
+    },
+    {
+      "ticker": "CATH",
+      "algorithms": [
+        "SHA-256d",
+        "Scrypt",
+        "RandomX"
+      ],
+      "documentation": "CATH/README.md",
+      "api_documentation": "CATH/API.md",
+      "website": "https://lajkto.eu/pool/cath.php",
+      "mainnet_algorithm_ports": {
+        "SHA-256d": 43433,
+        "Scrypt": 43434,
+        "RandomX": 43435
+      },
+      "testnet_algorithm_ports": {
+        "SHA-256d": 43333,
+        "Scrypt": 43334,
+        "RandomX": 43335
+      },
+      "modes": [
+        {
+          "name": "POOL",
+          "fee_percent": 1,
+          "minimum_payout": 20,
+          "ports": [
+            43433,
+            43434,
+            43435
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:43433",
+            "stratum+tcp://lajkto.eu:43434",
+            "stratum+tcp://lajkto.eu:43435"
+          ],
+          "miner_password_mode": "x"
+        },
+        {
+          "name": "SOLO",
+          "fee_percent": 2,
+          "minimum_payout": 20,
+          "ports": [
+            43433,
+            43434,
+            43435
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:43433",
+            "stratum+tcp://lajkto.eu:43434",
+            "stratum+tcp://lajkto.eu:43435"
+          ],
+          "miner_password_mode": "solo"
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://lajkto.eu/pool/cath.php?data=stats&mode=pool&lang=en",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "POOL"
+        },
+        {
+          "url": "https://lajkto.eu/pool/cath.php?data=stats&mode=solo&lang=en",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "SOLO"
+        }
+      ]
+    },
+    {
+      "ticker": "PRL",
+      "name": "Pearl",
+      "documentation": "PRL/README.md",
+      "api_documentation": "PRL/API.md",
+      "website": "https://lajkto.eu/pool/prl/",
+      "modes": [
+        {
+          "name": "FAIR PAY",
+          "fee_percent": 5,
+          "minimum_payout": 0.5,
+          "ports": [
+            34100
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:34100"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-prl-fairpay.json",
+            "https://lajkto.eu/pool/hiveos/lajkto-prl-fairpay-forgeminer.json"
+          ]
+        },
+        {
+          "name": "SOLO",
+          "fee_percent": 0.25,
+          "minimum_payout": null,
+          "ports": [
+            34110
+          ],
+          "stratum": [
+            "stratum+tcp://lajkto.eu:34110"
+          ],
+          "hiveos": [
+            "https://lajkto.eu/pool/hiveos/lajkto-prl-solo.json",
+            "https://lajkto.eu/pool/hiveos/lajkto-prl-solo-forgeminer.json"
+          ],
+          "settlement": "direct_coinbase"
+        }
+      ],
+      "apis": [
+        {
+          "url": "https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "FAIR PAY"
+        },
+        {
+          "url": "https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en",
+          "kind": "dashboard",
+          "cors_verified": false,
+          "mode": "SOLO"
+        }
+      ]
+    }
+  ]
+}
