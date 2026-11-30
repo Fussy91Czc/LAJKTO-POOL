@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technický a ekonomický whitepaper
 
-**Verze dokumentu:** 1.1.0 · **Datum:** 30. 11. 2026  
+**Verze dokumentu:** 1.2.0 · **Datum:** 30. 11. 2026  
 **Provozovatel:** LAJKTO POOL · **FAIR PAY:** v0.7.2 · **SOLO:** v0.7.1
 
 [Úplný anglický whitepaper](WHITEPAPER.md) · [Živý pool a pravidla](https://lajkto.eu/pool/prl/?mode=fairpay&lang=cs) · [API](API.md) · [Ověřitelný matematický model](fairpay_model.py)
@@ -143,7 +143,7 @@ Společný fond je pro celý tým, ne pro každého. Od 50 PH/s včetně platí 
 | Nad 80 až 500 TH/s včetně | 0,05 PRL | 1,5 PRL |
 | Nad 500 TH/s | 0,1 PRL | 3 PRL |
 
-Bonusy se nesčítají, strop je 0,1 PRL/den na účastníka. Výkonnostní bonus platí jen při souhrnném výkonu FAIR PAY do 500 PH/s včetně; nad tuto hranici se vypíná. Společný fond pokračuje podle svého pásma. Návrh: vyhodnotit ověřený průměr dokončeného UTC dne, přepočítávat pásma každý den i směrem dolů, zmrazit kvalifikaci a závazky za den. Způsob měření, ověření osob, minimální denní aktivita, financování a výplatní integrace ještě nejsou dokončené. Hodinová bloková kvalifikace neprokazuje celodenní těžbu. Automatické připisování ani výplaty kampaně nejsou zapnuté.
+Každá způsobilá peněženka s výkonem nad 500 TH/s získá při aktivní kampani a splnění jejích podmínek nejvyšší nominální bonus 0,1 PRL/den, bez horní hranice individuálního výkonu (například 501, 1 000 nebo 10 000 TH/s). Jde o strop výše bonusu, nikoli o omezení výkonu. Bonusy se nesčítají, strop je 0,1 PRL/den na účastníka. Výkonnostní bonus platí jen při souhrnném výkonu FAIR PAY do 500 PH/s včetně; nad tuto hranici se vypíná. Společný fond pokračuje podle svého pásma. Návrh: vyhodnotit ověřený průměr dokončeného UTC dne, přepočítávat pásma každý den i směrem dolů, zmrazit kvalifikaci a závazky za den. Způsob měření, ověření osob, minimální denní aktivita, financování a výplatní integrace ještě nejsou dokončené. Hodinová bloková kvalifikace neprokazuje celodenní těžbu. Automatické připisování ani výplaty kampaně nejsou zapnuté.
 
 Před garantovaným bonusem je nutné vyčlenit skutečně dostupné potvrzené prostředky na celé slíbené období, poplatky i provozní rezervy. Pouze vlastní prostředky poolu nebo samostatně poskytnutý propagační fond, nikdy nároky těžařů ani nerozdělená rezerva blokových odměn. Případný finanční strop či poměrné krácení musí být předem zveřejněnou podmínkou, ne dodatečnou změnou již získaných nároků. Strop z dostupných provizí je návrh ochrany, nikoli schválené aktivní pravidlo. Před vyčerpáním prostředků ukončit nové závazky. Zajistit audit, jedinečné vypořádání dne, odolnost proti dvojímu započtení a ověření jedné osoby / jedné způsobilé peněženky.
 
@@ -244,7 +244,40 @@ Pokud by celých 2 EH/s bylo skutečně novým výkonem sítě, použijeme G + 2
 
 FAIR PAY může zvýhodnit menší těžaře v dostatečně výkonném dobrovolném kolektivu. Kampaň může pomoci získat účastníky, ale nesmí slibovat nefinancované bonusy. Neprokazujeme, že každý vydělá na elektřinu, že silnější těžaři přijdou nebo že pool najde minimální počet bloků. Oba propagační bonusy zůstávají neaktivní, dokud nebude schváleno a ověřeno jejich oddělené financování a vypořádání. Referenční model není výplatní systém.
 
-## 10. Závěr
+## 10. DYNAMIC POOL FEE: veřejný závazek
+
+### Veřejný příslib zakladatele
+
+Já, FussyCraft, zakladatel projektu LAJKTO, se veřejně zavazuji, že z dlouhodobě udržitelného růstu LAJKTO FAIR PAY bude mít prospěch i jeho těžební komunita. Současná provize FAIR PAY ve výši 7,5 % slouží k financování vývoje, provozu, síťových poplatků za výplaty, financovaných bonusových programů a finanční stability poolu.
+
+Jakmile skutečně získané a potvrzené příjmy z provizí v PRL dlouhodobě pokryjí provoz poolu i příslušné bonusové závazky, při dostatečné finanční rezervě a kladném provozním výsledku, začne LAJKTO postupně snižovat provizi FAIR PAY až na cílová **2 %**. Každé snížení provize vrátí odpovídající část skutečné blokové odměny do rovného podílu způsobilých těžařů. Bonus nálezce zůstane 10 %.
+
+Rozhodnutí bude vycházet ze skutečných finančních výsledků, nikoli z hypotetického výkonu, předpokládaných bloků nebo dosud nezískaných výnosů. Komunita bude informována o výsledcích hodnocení, důvodech případného odkladu a každé schválené změně provize před jejím vstupem v platnost. Jde o veřejný závazek k podmíněnému a udržitelnému snižování provize, nikoli o slib konkrétního termínu nebo garantovaného těžebního výnosu.
+
+**FussyCraft | Zakladatel LAJKTO | 30. listopadu 2026**
+
+### Pravidlo finančního vyhodnocování
+
+- Po každém dokončeném 30denním hodnoticím období vyhodnotit provozní výsledek FAIR PAY. Počítat pouze skutečně získané, zralé a dostupné příjmy poolu z provizí v PRL. Skutečné náklady v jiných měnách přepočítávat jednotným a zdokumentovaným způsobem; nezapočítávat nerealizovaný růst ceny PRL jako příjem.
+- Před snížením pokrýt příslušné závazky společného fondu a výkonnostních bonusů, infrastrukturu, údržbu, síťové poplatky za výplaty, další provozní závazky a přiměřenou zdokumentovanou rezervu na kolísání nálezů. Test rentability musí zohlednit i plánované bonusy platné pro danou velikost poolu; jejich pouhé ponechání v neaktivním stavu není důkazem schopnosti je financovat. Nároky těžařů a nerozdělená rezerva blokových odměn nesmějí financovat tento závazek.
+- Zahájit snižování při prvním hodnocení, kdy skutečné provize prokazatelně a udržitelně financují pool i příslušné bonusy, provozní výsledek je kladný a nejbližší nižší provize je finančně udržitelná za konzervativních předpokladů založených na pozorovaných výsledcích. Samotné externí financování rozjezdu není důkazem soběstačnosti.
+- Snižovat postupně, standardně o 0,5 procentního bodu, případně o menší udržitelný krok, až k cílovým 2 %. Pokračovat v pravidelném hodnocení a snižování, dokud jsou splněny podmínky. Provize se nesmí skrytě zvyšovat; případná výjimečná budoucí změna vyžaduje samostatné veřejné zdůvodnění a oznámenou aktualizaci pravidel.
+- Zveřejnit souhrn příjmů, nákladů, financování bonusů, stavu rezerv, rozhodnutí a data účinnosti, bez zveřejňování soukromých osobních či finančních údajů. Při nesplnění podmínek uvést důvod a vyhodnotit stav znovu. Žádné zpětné změny: rozhoduje politika platná při nalezení bloku.
+- Každou skutečnou změnu provize samostatně verzovat, otestovat, oznámit a sjednotit v účetnictví, API a dokumentaci. Do prvního schváleného snížení platí 7,5 %. SOLO zůstává 0,25 %. Obě propagační kampaně jsou nadále neaktivní, dokud nebude zajištěno samostatné financování a ověřené vypořádání.
+
+Při zachovaném 10% bonusu nálezce platí: rovný podíl = 90 % minus aktuální provize poolu.
+
+| Fáze (ilustrativní) | Rovný podíl | Nálezce | Provize poolu |
+|---|---:|---:|---:|
+| Současná aktivní pravidla | 82,5 % | 10 % | 7,5 % |
+| Příklad mezikroku | 83 % | 10 % | 7 % |
+| Příklad mezikroku | 85 % | 10 % | 5 % |
+| Příklad mezikroku | 87 % | 10 % | 3 % |
+| Cílová pravidla | 88 % | 10 % | 2 % |
+
+Mezikroky ukazují směr, nikoli časový harmonogram. Při cílové provizi připadne do rovného podílu o 5,5 procentního bodu více z každé skutečné blokové odměny než dnes. Dosavadní ekonomické tabulky whitepaperu používají současnou aktivní provizi, nikoli budoucí 2 %.
+
+## 11. Závěr
 
 FAIR PAY je jiný způsob rozdělení skutečné odměny, nikoliv univerzální náhrada PROP nebo PPS. Nezvyšuje celkovou odměnu poolu matematickým trikem. O jeho úspěchu rozhodne dlouhodobá dobrovolná účast, důvěryhodné ověření práce, ekonomická udržitelnost a skutečné výsledky. Věcná kritika je vítána.
 

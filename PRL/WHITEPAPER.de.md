@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technische und wirtschaftliche Zusammenfassung
 
-**Dokumentversion 1.1.0 · 30.11.2026**  
+**Dokumentversion 1.2.0 · 30.11.2026**  
 [Vollständiges englisches Whitepaper](WHITEPAPER.md) · [Tschechisch](WHITEPAPER.cs.md) · [Live-Pool](https://lajkto.eu/pool/prl/?mode=fairpay&lang=de) · [API](API.md)
 
 FAIR PAY ist ein freiwilliges alternatives Modell zur Verteilung tatsächlicher Pearl-Blockbelohnungen. Es ist weder PPS noch eine Renditegarantie und erzeugt keine zusätzlichen Belohnungen.
@@ -61,7 +61,7 @@ Der Fonds wird unter berechtigten Teilnehmern gleichmäßig geteilt; keine Teiln
 | Über 80 bis 500 TH/s einschließlich | 0,05 PRL | 1,5 PRL |
 | Über 500 TH/s | 0,1 PRL | 3 PRL |
 
-Kein kumulativer Bonus. Obergrenze je Teilnehmer: 0,1 PRL/Tag. Nur bis einschließlich 500 PH/s Gesamtleistung des FAIR-PAY-Pools; darüber entfällt der Leistungsbonus, nicht der Gemeinschaftsfonds. Vorgeschlagen ist der verifizierte Durchschnitt eines abgeschlossenen UTC-Tages; die Tagesqualifikation, Personenprüfung, Finanzierung und Abrechnung sind noch nicht fertig. Beide Kampagnen sind deaktiviert. Miner-Ansprüche und nicht zugeteilte Blockreserven sind keine Werbemittel. Garantierte Verpflichtungen müssen vollständig vorfinanziert werden. Eine eventuelle Deckelung muss vor der Teilnahme offengelegt werden, nicht rückwirkend. Ein Budgetlimit aus real verfügbaren Gebühren ist eine Schutzoption, keine aktive Regel.
+Jede berechtigte Wallet über 500 TH/s erhält bei aktiver Kampagne und erfüllten Bedingungen die höchste nominelle Stufe von 0,1 PRL/Tag, ohne obere individuelle Leistungsgrenze (z. B. 501, 1.000 oder 10.000 TH/s). Die Obergrenze betrifft den Bonusbetrag, nicht die Rechenleistung. Kein kumulativer Bonus. Obergrenze je Teilnehmer: 0,1 PRL/Tag. Nur bis einschließlich 500 PH/s Gesamtleistung des FAIR-PAY-Pools; darüber entfällt der Leistungsbonus, nicht der Gemeinschaftsfonds. Vorgeschlagen ist der verifizierte Durchschnitt eines abgeschlossenen UTC-Tages; die Tagesqualifikation, Personenprüfung, Finanzierung und Abrechnung sind noch nicht fertig. Beide Kampagnen sind deaktiviert. Miner-Ansprüche und nicht zugeteilte Blockreserven sind keine Werbemittel. Garantierte Verpflichtungen müssen vollständig vorfinanziert werden. Eine eventuelle Deckelung muss vor der Teilnahme offengelegt werden, nicht rückwirkend. Ein Budgetlimit aus real verfügbaren Gebühren ist eine Schutzoption, keine aktive Regel.
 
 ### Skalierung bei 15 TH/s pro Wallet
 
@@ -137,6 +137,32 @@ Bei Referenzausbeute werden 0,05 bzw. 0,1 PRL/Tag durch erwartete Gebühren ab c
 | 600 | 833 | 499,800 | 10.814,11 | 2.499,00 | 300 | 8.015,11 | 5.311,58 |
 
 Die letzte Spalte reduziert die erwartete Gebührenausbeute um 25 %, bei gleichen Bonusverpflichtungen. Selbst die neue Gebühr und die Leistungsgrenze garantieren keine Nachhaltigkeit. Nur tatsächlich verfügbare, bestätigte Mittel dürfen neue Verpflichtungen finanzieren. Bei 50.000 Wallets und 40 TH/s Mittelwert läge die modellierte Bruttogebühr bei 43.273,76 PRL/Monat; abzüglich Gemeinschaftsfonds 300 PRL blieben 42.973,76 PRL vor Betriebskosten, Gebühren, Reserven und Steuern. Das ist kein realisierter Gewinn. Neue zusätzliche Netzleistung erfordert einen größeren Nenner; bei 2 EH/s zusätzlicher Leistung sinkt die Schätzung um etwa 2 %. Die Teilnehmerzahl ist ein hypothetisches Szenario, kein Kapazitäts- oder Rentabilitätsnachweis. Die Kampagnen bleiben deaktiviert.
+
+## DYNAMIC POOL FEE: öffentliche Verpflichtung
+
+Ich, FussyCraft, Gründer von LAJKTO, verpflichte mich öffentlich, die Mining-Gemeinschaft am nachhaltigen Wachstum von LAJKTO FAIR PAY teilhaben zu lassen. Die derzeitige FAIR-PAY-Gebühr von 7,5 % dient der Finanzierung von Entwicklung, Betrieb, Netzwerkgebühren für Auszahlungen, finanzierten Bonusprogrammen und finanzieller Stabilität.
+
+Sobald tatsächlich erzielte, bestätigte PRL-Gebühreneinnahmen den Poolbetrieb und die geltenden Bonusverpflichtungen nachhaltig decken, ausreichende finanzielle Reserven bestehen und das Betriebsergebnis positiv ist, wird LAJKTO die FAIR-PAY-Gebühr schrittweise auf einen Zielwert von **2 %** senken. Jede Senkung erhöht den gleichmäßig verteilten Anteil der tatsächlichen Blockbelohnung entsprechend. Der Finderbonus bleibt bei 10 %.
+
+Die Entscheidung beruht auf tatsächlichen Finanzergebnissen, nicht auf hypothetischer Hashrate oder noch nicht realisierten Einnahmen. Die Gemeinschaft wird über die Prüfung, Gründe für etwaige Verzögerungen und jede beschlossene Änderung vor deren Inkrafttreten informiert. Es handelt sich um eine öffentliche bedingte Verpflichtung, nicht um eine Terminzusage oder garantierte Mining-Erträge.
+
+**FussyCraft | Gründer von LAJKTO | 30. November 2026**
+
+### Finanzielle Überprüfungsregel
+
+Nach jedem abgeschlossenen 30-Tage-Zeitraum werden tatsächlich erzielte, gereifte und verfügbare PRL-Gebühren den dokumentierten Betriebs- und Netzwerkgebühren, Bonusverpflichtungen und angemessenen Betriebsreserven gegenübergestellt. Fremdwährungskosten werden nachvollziehbar umgerechnet. Auch die bei der jeweiligen Poolgröße vorgesehenen Boni müssen finanzierbar sein; eine bloße Deaktivierung der Kampagnen ist kein Nachweis der Selbstfinanzierung. Nicht realisierte Kursgewinne, externe Anschubfinanzierung allein, Miner-Ansprüche und nicht zugeteilte Blockreserven gelten nicht als Nachweis der Selbstfinanzierung.
+
+Sobald ein nachhaltiger positiver Betriebsüberschuss und die Tragfähigkeit der nächstniedrigeren Gebühr unter konservativen Annahmen nachgewiesen sind, beginnt die schrittweise Senkung, normalerweise um 0,5 Prozentpunkte oder in kleineren tragfähigen Schritten, bis zum Ziel von 2 %. Bei Nichterfüllung werden Gründe veröffentlicht und die Prüfung wiederholt. Aggregierte Einnahmen, Kosten, Bonusfinanzierung, Reserven und Entscheidungen werden veröffentlicht, ohne private Angaben preiszugeben. Keine rückwirkenden Änderungen; keine stillschweigende Gebührenerhöhung. Eine außergewöhnliche spätere Änderung muss separat begründet und angekündigt werden.
+
+| Phase (Beispiel) | Gleichanteil | Finder | Poolgebühr |
+|---|---:|---:|---:|
+| Aktive Regel | 82,5 % | 10 % | 7,5 % |
+| Zwischenstufe | 83 % | 10 % | 7 % |
+| Zwischenstufe | 85 % | 10 % | 5 % |
+| Zwischenstufe | 87 % | 10 % | 3 % |
+| Ziel | 88 % | 10 % | 2 % |
+
+Die Beispiele sind kein Zeitplan. Änderungen müssen versioniert, getestet und vorab angekündigt werden. Die derzeitige Gebühr bleibt bei 7,5 %, SOLO bei 0,25 %. Beide Werbekampagnen bleiben bis zur gesicherten Finanzierung und verifizierten Abrechnung deaktiviert. Die Wirtschaftstabellen basieren weiterhin auf der aktiven Gebühr.
 
 ## Grenzen und Überprüfung
 

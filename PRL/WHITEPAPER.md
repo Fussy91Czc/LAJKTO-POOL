@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technical and Economic Whitepaper
 
-**Document version:** 1.1.0  
+**Document version:** 1.2.0  
 **Date:** 30 November 2026  
 **Operator:** LAJKTO POOL  
 **Deployed FAIR PAY reward policy:** v0.7.2 (82.5/10/7.5)  
@@ -209,7 +209,7 @@ The shared fund is one daily pool-wide budget, not an amount for each miner. Hig
 | Above 80 through 500 TH/s inclusive | 0.05 PRL | 1.5 PRL |
 | Above 500 TH/s | 0.1 PRL | 3 PRL |
 
-The performance tiers do not accumulate. The 0.1 PRL/day individual cap applies only while aggregate FAIR PAY rate is at most 500 PH/s; above 500 PH/s the performance incentive is off. This cutoff is for the individual performance incentive, not the shared daily fund. Proposed settlement uses a verified completed UTC-day average, recomputes tiers daily (including downward changes), and freezes that day's eligibility and liabilities. Measurement window, participant-level verification, daily activity rules, funding and settlement integration still require completion. The 60-minute block eligibility gate is not proof of full-day mining. No automatic payment or accrual is currently enabled.
+Every qualified wallet above 500 TH/s receives the highest nominal performance tier of 0.1 PRL/day when the campaign is active and its conditions are met, without an upper individual hashrate limit (for example 501, 1,000 or 10,000 TH/s). This is a cap on the bonus amount, not on the miner's computing power. The performance tiers do not accumulate. The 0.1 PRL/day individual cap applies only while aggregate FAIR PAY rate is at most 500 PH/s; above 500 PH/s the performance incentive is off. This cutoff is for the individual performance incentive, not the shared daily fund. Proposed settlement uses a verified completed UTC-day average, recomputes tiers daily (including downward changes), and freezes that day's eligibility and liabilities. Measurement window, participant-level verification, daily activity rules, funding and settlement integration still require completion. The 60-minute block eligibility gate is not proof of full-day mining. No automatic payment or accrual is currently enabled.
 
 Funding must be segregated and sufficient for all approved liabilities, transaction fees and operating reserves. Use only confirmed available operator funds or separately committed promotional funds; never use the equal-share reserve or ordinary miners' claims. Before announcing any guaranteed rate, fully fund the campaign for its promised duration. If a funded budget cap or proportional scaling is chosen, disclose it before work is accepted; do not reduce already-earned claims retroactively. A proposed cap based on available confirmed fees is a safety option, not an adopted payment rule. Stop new campaign commitments before funds run out. Preserve auditability, unique day settlement, idempotency and one verified participant / one eligible wallet.
 
@@ -310,7 +310,40 @@ If all 2 EH/s in this example were genuinely new work, use G + 2 EH/s rather tha
 
 The economic result is twofold: FAIR PAY can improve relative earnings of smaller contributors in a sufficiently strong voluntary team, and predictable marketing liabilities can support adoption. It does NOT prove that higher-rate participants will join, that the pool will find a minimum number of blocks, that the promotion can be financed from forecast income, or that miners will cover electricity. Both promotions remain disabled until a separately funded, verified settlement implementation is approved. The reference model is an analysis tool, not a payout engine.
 
-## 10. Conclusion
+## 10. DYNAMIC POOL FEE — public commitment
+
+### Founder's public pledge
+
+I, FussyCraft, founder of LAJKTO, publicly commit to sharing the benefits of the sustainable growth of LAJKTO FAIR PAY with its mining community. The current 7.5% FAIR PAY fee funds development, operations, network payout costs, funded bonus programs and financial stability.
+
+Once actual, confirmed PRL fee revenues sustainably cover the pool's operating expenses and applicable bonus commitments, with sufficient financial reserves and a positive operating balance, LAJKTO will begin gradually reducing the FAIR PAY pool fee toward a target of **2%**. Each reduction returns the corresponding portion of the actual block reward to the equal-share budget for eligible miners. The 10% finder bonus remains unchanged.
+
+The decision is based on actual financial results, not hypothetical hashrate, projected blocks or unrealized revenue. The community will be informed of the review results, reasons for any delay, and each approved fee change before it takes effect. This is a public commitment to conditional, sustainable fee reductions, not a promise of a specific date or guaranteed mining income.
+
+**FussyCraft | Founder of LAJKTO | 30 November 2026**
+
+### Financial review rule
+
+- Review the FAIR PAY operating balance after each completed 30-day review period. Count only mature, realized, available operator fee proceeds in PRL. Convert actual non-PRL operating expenses consistently at documented settlement or valuation rates; do not count unrealized token appreciation as revenue.
+- Before a reduction, cover applicable shared and performance bonus liabilities, ordinary infrastructure and maintenance expenses, network payout fees, other applicable operating liabilities and a documented adequate reserve for reward variability. The profitability test must also account for the planned bonuses that would apply at that scale; merely leaving them disabled does not establish that the pool can finance them. Miner entitlements and the unallocated block reward reserve are never used for this purpose.
+- Begin reducing the fee at the first review at which the pool demonstrably finances operations and applicable bonuses from fee revenues, has a sustainable positive operating balance, and the next lower rate is viable under conservative assumptions based on observed results. External startup subsidies alone do not establish self-financing.
+- Reduce gradually, normally by 0.5 percentage points, or by smaller sustainable steps where appropriate, to the target of 2%. Continue reviewing and lowering the fee while the conditions remain met. Do not silently restore a higher fee; any exceptional future change requires separate public justification and an announced policy update.
+- Report aggregate revenues, costs, bonus funding, reserve adequacy, decisions and effective dates, without revealing private personal or financial information. If the conditions are not met, publish the reason and review again. No change is retroactive: the policy at block discovery remains binding.
+- Each actual fee change must be versioned, tested, announced and applied consistently to accounting, public APIs and documentation. Current 7.5% fee remains active until the first approved cut. SOLO remains at 0.25%. Both promotional campaigns remain inactive pending their separately funded, verified settlement implementation.
+
+With the finder share fixed at 10%, the equal-share budget is 90% minus the current pool fee.
+
+| Stage (illustrative) | Equal share | Finder | Pool fee |
+|---|---:|---:|---:|
+| Current deployed policy | 82.5% | 10% | 7.5% |
+| Intermediate example | 83% | 10% | 7% |
+| Intermediate example | 85% | 10% | 5% |
+| Intermediate example | 87% | 10% | 3% |
+| Target policy | 88% | 10% | 2% |
+
+The intermediate stages illustrate direction, not a dated schedule. At the target, an additional 5.5 percentage points of each actual block reward go to eligible miners' equal-share budget. Existing economic scenarios in this whitepaper use the current 7.5% fee, not a forecast of the future 2% policy.
+
+## 11. Conclusion
 
 FAIR PAY is a voluntary, explicitly redistributive alternative. It does not claim that a lower hashrate generates more work, that every miner earns more, or that its economics are universally superior. It aims to change how actual collective mining rewards are shared among verified eligible wallets while preserving a finder incentive. Its success depends on honest participation, economically sustainable operation, effective controls and real publicly observable results.
 

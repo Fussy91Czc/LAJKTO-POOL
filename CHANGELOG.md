@@ -1,5 +1,11 @@
 # LAJKTO POOL documentation changelog
 
+## 1.0.4 | 2026-11-30
+
+- Publish whitepaper v1.2.0: FussyCraft's public conditional commitment to gradually reduce the FAIR PAY fee toward 2%, with financial review and transparent reporting.
+- Clarify that the 0.1 PRL/day individual performance tier applies above 500 TH/s without an upper individual hashrate limit, subject to campaign conditions; retain the distinct 500 PH/s aggregate cutoff pending any separate policy change.
+- Preserve all economic tables and active reward policies. No runtime, hardware or payment activation changes.
+
 ## 1.0.3 | 2026-11-30
 
 - Publish FAIR PAY whitepaper v1.1.0 with updated economic analysis in English and Czech and equivalent economic tables in the German summary.
