@@ -7,16 +7,16 @@
 
 | Mode | Stratum URL | Fee | Minimum payout |
 |---|---|---:|---|
-| FAIR PAY | `stratum+tcp://lajkto.eu:34100` | 5% | 0.5 PRL |
+| FAIR PAY | `stratum+tcp://lajkto.eu:34100` | 7.5% | 0.5 PRL |
 | SOLO | `stratum+tcp://lajkto.eu:34110` | 0.25% | Direct block payment; no FAIR PAY payout threshold |
 
-### FAIR PAY (policy v0.7.0)
+### FAIR PAY (policy v0.7.2)
 
-- 85% of the actual block reward is divided equally among eligible wallets.
+- 82.5% of the actual block reward is divided equally among eligible wallets.
 - 10% goes to the actual finder; an eligible finder receives both the equal share and the finder bonus.
-- 5% funds the pool. The pool covers network payout fees from its own share.
+- 7.5% funds the pool. The pool covers network payout fees from its own share.
 - Eligibility: at least 15 TH/s and 60 minutes of verified active mining; interruptions up to 120 seconds are tolerated under the rules.
-- With no eligible wallets, the 85% portion stays in reserve under the policy.
+- With no eligible wallets, the 82.5% portion stays in reserve under the policy.
 - 100 confirmations for reward maturity; minimum payment 0.5 PRL.
 
 FAIR PAY is voluntary, not a guarantee of higher mining income. Additional hashrate can increase the expected frequency of finder bonuses. Use one active FAIR PAY wallet per participant under the intended policy; do not assume wallet/physical-GPU identity enforcement is proven merely from the public statistics.
@@ -44,3 +44,7 @@ The public API reports both modes, including readiness, fees, wallet and worker 
 ## Technical whitepaper
 
 The [technical and economic whitepaper](WHITEPAPER.md) documents exact integer allocation, eligibility, comparative economics, examples based on percentages of actual block rewards, settlement, verification and unresolved identity risks. Also available in [Czech](WHITEPAPER.cs.md), with a [German summary](WHITEPAPER.de.md) and a [standalone reproducible mathematical model](fairpay_model.py).
+
+## Planned promotional campaign (not active)
+
+Shared daily fund: 3 PRL below 50 PH/s, 5 PRL from 50 PH/s, 10 PRL above 100 PH/s (maximum; highest applicable tier only). Separate performance incentives under consideration: 0.05 PRL/day above 80 TH/s, 0.1 PRL/day above 500 TH/s, capped at 0.1 PRL/day per participant, only up to 500 PH/s total FAIR PAY hashrate. Neither promotion is enabled or a current guaranteed payment. Funding, verified daily activity, participant identity controls and settlement must be completed before activation. Regular mining entitlements are never used as promotion funds.

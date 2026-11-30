@@ -1,5 +1,11 @@
 # LAJKTO POOL documentation changelog
 
+## 1.0.2 | 2026-11-30
+
+- Synchronize deployed FAIR PAY v0.7.2: 82.5% equal, 10% finder, 7.5% operator; SOLO 0.25% unchanged.
+- Recalculate whitepaper examples and reference model, preserving historical policy disclosures.
+- Document the disabled shared promotional fund draft capped at 10 PRL/day; performance incentives remain proposals.
+
 ## 1.0.1 – 2026-11-30
 
 - Publish PRL FAIR PAY technical and economic whitepaper v1.0.0 (English and Czech; German summary).

@@ -1,9 +1,9 @@
 # LAJKTO FAIR PAY: Technical and Economic Whitepaper
 
-**Document version:** 1.0.0  
+**Document version:** 1.0.1  
 **Date:** 30 November 2026  
 **Operator:** LAJKTO POOL  
-**Deployed FAIR PAY reward policy:** v0.7.0 (85/10/5)  
+**Deployed FAIR PAY reward policy:** v0.7.2 (82.5/10/7.5)  
 **Separate SOLO reward policy:** v0.7.1 (0.25% fee)  
 
 [Live pool and rules](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en) · [Public statistics API](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en) · [Pool documentation](README.md) · [Česky](WHITEPAPER.cs.md) · [Deutsch – Zusammenfassung](WHITEPAPER.de.md) · [Reproducible mathematical model](fairpay_model.py)
@@ -34,15 +34,15 @@ The current policy (basis points out of 10,000):
 
 | Component | Basis points | Percentage |
 |---|---:|---:|
-| Equal budget | 8,500 | 85% |
+| Equal budget | 8,250 | 82.5% |
 | Actual finder bonus | 1,000 | 10% |
-| Pool fee | 500 | 5% |
+| Pool fee | 750 | 7.5% |
 
 Exact integer-grain implementation (floor division):
 
-    F = floor(500 R / 10000)
+    F = floor(750 R / 10000)
     B = floor(1000 R / 10000)
-    Q = floor(8500 R / 10000)
+    Q = floor(8250 R / 10000)
     S = floor(Q / N) if N > 0 else 0
     A_i = S * 1(i in E) + B * 1(i = f)
     U = R - F - sum(A_i)
@@ -53,19 +53,19 @@ F is the operator fee, B the finder bonus, Q the equal budget, S the per-wallet 
 
 Integer truncation and the remainder from division by N are retained in the unallocated reserve, not additional operator revenue. If N = 0, the entire otherwise distributable equal portion remains reserved, together with any rounding remainder; the finder still receives B and the operator receives F. No automatic later distribution of that reserve is promised by this paper.
 
-The allocation is frozen with the policy and evidence at discovery. Later fee changes or a later wallet joining the pool do not retroactively alter an accepted block's claims. Historical blocks under the former 80/10/10 policy retain their original terms. A pending allocation is not yet a spendable payment.
+The allocation is frozen with the policy and evidence at discovery. Later fee changes or a later wallet joining the pool do not retroactively alter an accepted block's claims. Historical blocks under the former 80/10/10 and 85/10/5 policies retain their original terms. A pending allocation is not yet a spendable payment.
 
 ### 2.1 Fraction-of-reward examples (ignoring grain rounding)
 
 | Eligible wallets | Each eligible wallet | Eligible finder total | Noneligible finder total |
 |---:|---:|---:|---:|
-| 1 | 85% of R | 95% of R | 10% of R |
-| 5 | 17% of R | 27% of R | 10% of R |
-| 10 | 8.5% of R | 18.5% of R | 10% of R |
-| 25 | 3.4% of R | 13.4% of R | 10% of R |
-| 100 | 0.85% of R | 10.85% of R | 10% of R |
+| 1 | 82.5% of R | 92.5% of R | 10% of R |
+| 5 | 16.5% of R | 26.5% of R | 10% of R |
+| 10 | 8.25% of R | 18.25% of R | 10% of R |
+| 25 | 3.3% of R | 13.3% of R | 10% of R |
+| 100 | 0.825% of R | 10.825% of R | 10% of R |
 
-The eligible-finder and noneligible-finder columns are alternative cases, not additional simultaneous recipients. For example, with 25 eligible wallets and an eligible finder, 24 wallets receive 3.4% each, the finder receives 13.4%, and the pool receives 5%. These are percentages of the actual block reward, not a prediction of the number of PRL paid.
+The eligible-finder and noneligible-finder columns are alternative cases, not additional simultaneous recipients. For example, with 25 eligible wallets and an eligible finder, 24 wallets receive 3.3% each, the finder receives 13.3%, and the pool receives 7.5%. These are percentages of the actual block reward, not a prediction of the number of PRL paid.
 
 ## 3. Eligibility and accepted-work accounting
 
@@ -87,36 +87,36 @@ For a transparent comparison, assume a fixed set of eligible wallets, stable hon
 
 For N > 0, the expected fraction of a pool block for wallet i is:
 
-    FAIR_i = 0.85 * 1(i in E) / N + 0.10 * p_i.
+    FAIR_i = 0.825 * 1(i in E) / N + 0.10 * p_i.
 
-A hypothetical same-fee 5% proportional allocation yields:
+A hypothetical same-fee 7.5% proportional allocation yields:
 
-    PROP_i = 0.95 * p_i.
+    PROP_i = 0.925 * p_i.
 
 For a qualifying wallet:
 
-    FAIR_i - PROP_i = 0.85 * (1/N - p_i).
+    FAIR_i - PROP_i = 0.825 * (1/N - p_i).
 
 Thus FAIR PAY raises expected allocation relative to a same-fee proportional model when p_i < 1/N, equals it when p_i = 1/N, and reduces it when p_i > 1/N. This statement concerns the division of rewards, not a new source of revenue. For a noneligible wallet, the equal term is zero and only the finder bonus remains in expectation.
 
 A proportional pool with fee g (expressed as a fraction) gives (1 - g) p_i. For a qualifying FAIR PAY wallet, the comparison is:
 
-    FAIR_i - PROP_g_i = 0.85/N - (0.90 - g) p_i.
+    FAIR_i - PROP_g_i = 0.825/N - (0.90 - g) p_i.
 
-For g < 0.90 the break-even hash share is 0.85 / [N(0.90 - g)]. This avoids treating all competing pools as if they charge 5%. Real PPLNS/PPS comparisons additionally depend on payout policy, reward definition, fees, luck and counterparty risk. A PPS operator normally assumes block-discovery variance by paying for accepted shares; FAIR PAY makes no such payment promise.
+For g < 0.90 the break-even hash share is 0.825 / [N(0.90 - g)]. This avoids treating all competing pools as if they charge 7.5%. Real PPLNS/PPS comparisons additionally depend on payout policy, reward definition, fees, luck and counterparty risk. A PPS operator normally assumes block-discovery variance by paying for accepted shares; FAIR PAY makes no such payment promise.
 
 ### 4.2 Worked example: smaller miners and a 110 TH/s miner
 
 Consider nine qualifying wallets at 15 TH/s each and one at 110 TH/s. All ten satisfy the active-time rule. Aggregate hashrate H = 245 TH/s. This is an illustrative participant configuration, not measured pool activity.
 
-| Participant | Hash share | Expected FAIR PAY share of R | Expected proportional share of R (5% fee) |
+| Participant | Hash share | Expected FAIR PAY share of R | Expected proportional share of R (7.5% fee) |
 |---|---:|---:|---:|
-| Each 15 TH/s wallet (9 wallets) | 6.12245% | 9.11224% | 5.81633% |
-| 110 TH/s wallet (1 wallet) | 44.89796% | 12.98980% | 42.65306% |
-| All miners combined | 100% | 95% | 95% |
-| Pool fee | — | 5% | 5% |
+| Each 15 TH/s wallet (9 wallets) | 6.12245% | 8.86224% | 5.66327% |
+| 110 TH/s wallet (1 wallet) | 44.89796% | 12.73980% | 41.53061% |
+| All miners combined | 100% | 92.5% | 92.5% |
+| Pool fee | — | 7.5% | 7.5% |
 
-The small wallet's expected allocation is about 1.567 times its same-fee proportional allocation in this specific fixed scenario. The larger wallet receives about 0.305 times its proportional allocation. Neither ratio is a guarantee of absolute earnings, and neither is a promise that real miners will choose this configuration. If all ten miners contributed equal rates, their expected allocations would match the 5%-fee proportional case. More work always increases the expected finder bonus when the total rate of other participants is fixed, but does not increase the eligible equal entitlement.
+The small wallet's expected allocation is about 1.565 times its same-fee proportional allocation in this specific fixed scenario. The larger wallet receives about 0.307 times its proportional allocation. Neither ratio is a guarantee of absolute earnings, and neither is a promise that real miners will choose this configuration. If all ten miners contributed equal rates, their expected allocations would match the 7.5%-fee proportional case. More work always increases the expected finder bonus when the total rate of other participants is fixed, but does not increase the eligible equal entitlement.
 
 ### 4.3 Block frequency and variance
 
@@ -128,13 +128,13 @@ This does not make FAIR PAY a fixed payout or guarantee reduced variance relativ
 
 ### 5.1 Miner incentives
 
-The 85% equal portion is a deliberate redistribution of already-earned reward among qualifying wallets. It is not interest funded by new participants, and there is no promised yield for depositing money. Miners contribute validated work. A smaller miner may benefit from the allocation rule relative to a proportional alternative; a larger miner may rationally prefer PROP/PPLNS, PPS or SOLO. The model needs voluntary participants who value its distribution rule. It cannot assume that large miners will subsidize the pool.
+The 82.5% equal portion is a deliberate redistribution of already-earned reward among qualifying wallets. It is not interest funded by new participants, and there is no promised yield for depositing money. Miners contribute validated work. A smaller miner may benefit from the allocation rule relative to a proportional alternative; a larger miner may rationally prefer PROP/PPLNS, PPS or SOLO. The model needs voluntary participants who value its distribution rule. It cannot assume that large miners will subsidize the pool.
 
 The threshold reduces access by very small or idle accounts, but also excludes some genuine miners. It may create an incentive to operate near the threshold. In particular, wallet splitting is a serious economic challenge to equal allocation. See Section 7; this is not claimed to be fully solved.
 
 ### 5.2 Operator economics
 
-FAIR PAY's 5% gross operator allocation is from the actual block reward. The operator must pay infrastructure, maintenance and network payout fees out of its own share. The current configured FAIR PAY payout transaction fee is 0.0001 PRL; the approved maximum is also 0.0001 PRL. It is not deducted from miners' entitlements. A safe simplified operating balance over a period is:
+FAIR PAY's 7.5% gross operator allocation is from the actual block reward. The operator must pay infrastructure, maintenance and network payout fees out of its own share. The current configured FAIR PAY payout transaction fee is 0.0001 PRL; the approved maximum is also 0.0001 PRL. It is not deducted from miners' entitlements. A safe simplified operating balance over a period is:
 
     net operator income = realized operator fees
                           - network payout transaction fees
@@ -165,7 +165,7 @@ Other material risks include pool underutilization, higher-than-expected infrast
 
 ## 8. Verification and current deployment status
 
-Production configuration and arithmetic were inspected on 30 November 2026. Recorded deployment evidence for the 29 November FAIR PAY v0.7.0 release reports 247 automated tests passed; the subsequent SOLO v0.7.1 deployment reports 251. These are operator-reported deployment results, not an independent external audit. A further 638 deterministic arithmetic comparisons were run against the deployed distribution function on 30 November, using synthetic integer-grain inputs, eligible set sizes 0, 1, 2, 10, 25 and 100, eligible and noneligible finders where applicable, and randomized positive rewards. All 638 passed, including conservation of the reward and rounding-reserve consistency. These are mathematical checks, not mined blocks or simulated profit evidence.
+Production configuration and arithmetic were inspected on 30 November 2026. Recorded deployment evidence for the 29 November FAIR PAY v0.7.0 release reports 247 automated tests passed; the subsequent SOLO v0.7.1 deployment reports 251. These are operator-reported deployment results, not an independent external audit. Before the fee revision, a further 638 deterministic arithmetic comparisons were run against the then-deployed v0.7.0 distribution function on 30 November, using synthetic integer-grain inputs, eligible set sizes 0, 1, 2, 10, 25 and 100, eligible and noneligible finders where applicable, and randomized positive rewards. All 638 passed, including conservation of the reward and rounding-reserve consistency. These are mathematical checks, not mined blocks or simulated profit evidence. The subsequent v0.7.2 fee revision passed 252 automated tests, including all three historical/current fee policies and candidate recovery, and was deployed and verified on 30 November 2026 at 08:51:42 UTC.
 
 At the time of the 30 November inspection, the public API returned both mining modes ready, mining and payouts active, current statistics and zero reported blocks and paid grains in both modes. The status field remained development. No production block or successful production payout under the new policy had been demonstrated by this observation. Operational readiness and tests are not proof of actual production settlement. The first accepted block and its confirmed allocation and payment records are still necessary milestones.
 

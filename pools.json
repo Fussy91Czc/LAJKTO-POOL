@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "operator": "LAJKTO POOL",
   "website": "https://lajkto.eu/pool/",
-  "verified_date": "2026-11-29",
+  "verified_date": "2026-11-30",
   "configuration_snapshot": true,
   "live_metrics_in_manifest": false,
   "recommended_poll_seconds": 30,
@@ -251,7 +251,7 @@
       "modes": [
         {
           "name": "FAIR PAY",
-          "fee_percent": 5,
+          "fee_percent": 7.5,
           "minimum_payout": 0.5,
           "ports": [
             34100

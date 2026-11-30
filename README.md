@@ -17,7 +17,7 @@ This repository is dedicated to mining-pool operations and public statistics. It
 | [LKCT](LKCT/README.md) | RandomX | PPLNS 3%; SOLO 2% | 20 LKCT | [Directory JSON](https://lajkto.eu/pool/lkct-stats.php) |
 | [MONERO (XMR)](MONERO/README.md) | RandomX | PPLNS 3%; SOLO 2% | 0.01 XMR | [PPLNS JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=pool) · [SOLO JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=solo) |
 | [CATH](CATH/README.md) | SHA-256d, Scrypt, RandomX | POOL 1%; SOLO 2% | 20 CATH | [POOL JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=pool) · [SOLO JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=solo) |
-| [PRL (Pearl)](PRL/README.md) | Pearl mining | FAIR PAY 5%; SOLO 0.25% | FAIR PAY 0.5 PRL; SOLO direct coinbase | [FAIR PAY JSON](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en) · [SOLO JSON](https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en) |
+| [PRL (Pearl)](PRL/README.md) | Pearl mining | FAIR PAY 7.5%; SOLO 0.25% | FAIR PAY 0.5 PRL; SOLO direct coinbase | [FAIR PAY JSON](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en) · [SOLO JSON](https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en) |
 
 Fees and thresholds are a verified configuration snapshot, not a promise that they never change. Read live API values where available.
 

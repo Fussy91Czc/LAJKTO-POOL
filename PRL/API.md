@@ -8,7 +8,7 @@ Verified HTTP 200 JSON without authentication. No CORS header was observed. Use 
 |---|---|
 | fairpay.ready / solo.ready | Readiness reported by the backend |
 | fairpay.port / solo.port | Mining port |
-| fairpay.fee_bps / solo.fee_bps | Fee in basis points (500 / 25) |
+| fairpay.fee_bps / solo.fee_bps | Fee in basis points (750 / 25) |
 | fairpay.wallets / solo.wallets | Mode-reported wallet count |
 | fairpay.workers / solo.workers | Worker count |
 | fairpay.hashrate / solo.hashrate | Native string-valued hashrate metric; confirm unit before conversion |

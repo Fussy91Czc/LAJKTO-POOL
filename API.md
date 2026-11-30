@@ -25,7 +25,7 @@ These dashboard endpoints were observed returning HTTP 200 JSON. They do not hav
 
 - Hashrate: ABRS, LKCT and XMR aggregate listing/dashboard rate fields use H/s. CATH is per algorithm; never add different algorithms' rates to obtain a meaningful total. PRL: preserve native API rate representation and confirm the unit before normalizing.
 - Miners: a count of reported wallets/miners is not a count of unique people. Across modes a miner can appear twice.
-- Fees: `fee_percent` and `pool_fee_percent` are percentage values; `fee_bps` uses basis points (500 = 5%, 25 = 0.25%).
+- Fees: `fee_percent` and `pool_fee_percent` are percentage values; `fee_bps` uses basis points (750 = 7.5%, 25 = 0.25%).
 - Blocks: distinguish total found, pending, confirmed and orphaned. Never treat missing data as zero.
 - Pool vs network: do not merge other operators into LAJKTO's pool total. LKCT separately reports tracked external pool totals; these are not network-wide unique miners.
 - Payouts: use the per-mode denomination and documented settlement rules. PRL grain values are native integer strings; do not convert them without the denomination scale.

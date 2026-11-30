@@ -17,9 +17,9 @@ def allocation(reward_grains, eligible_wallets, finder):
         raise ValueError("invalid wallet")
     if len(set(wallets)) != len(wallets):
         raise ValueError("duplicate eligible wallet")
-    fee = reward_grains * 500 // 10000
+    fee = reward_grains * 750 // 10000
     bonus = reward_grains * 1000 // 10000
-    equal_budget = reward_grains * 8500 // 10000
+    equal_budget = reward_grains * 8250 // 10000
     each = equal_budget // len(wallets) if wallets else 0
     amounts = {w: each for w in wallets}
     amounts[finder] = amounts.get(finder, 0) + bonus
@@ -28,7 +28,7 @@ def allocation(reward_grains, eligible_wallets, finder):
     return fee, amounts, reserve
 
 
-def expected_shares(rate, total_rate, eligible_count, eligible=True, prop_fee=Fraction(5, 100)):
+def expected_shares(rate, total_rate, eligible_count, eligible=True, prop_fee=Fraction(75, 1000)):
     if total_rate <= 0 or not 0 <= rate <= total_rate:
         raise ValueError("invalid rate")
     if eligible and eligible_count <= 0:
@@ -36,7 +36,7 @@ def expected_shares(rate, total_rate, eligible_count, eligible=True, prop_fee=Fr
     if not 0 <= prop_fee <= 1:
         raise ValueError("invalid fee")
     p = Fraction(rate, total_rate)
-    equal = Fraction(85, 100 * eligible_count) if eligible else Fraction(0)
+    equal = Fraction(825, 1000 * eligible_count) if eligible else Fraction(0)
     return equal + Fraction(1, 10) * p, (1 - prop_fee) * p
 
 
@@ -48,22 +48,22 @@ def check():
             for reward in (1, 2, 7, 99, 100, 101, 10000, 10001, 2**63 - 1):
                 fee, amounts, reserve = allocation(reward, wallets, finder)
                 assert fee + sum(amounts.values()) + reserve == reward
-                assert fee == reward * 500 // 10000
+                assert fee == reward * 750 // 10000
                 bonus = reward * 1000 // 10000
-                equal = reward * 8500 // 10000 // n if n else 0
+                equal = reward * 8250 // 10000 // n if n else 0
                 assert amounts[finder] == bonus + (equal if finder in wallets else 0)
                 assert reserve == reward - fee - bonus - n * equal
                 count += 1
     small, small_prop = expected_shares(15, 245, 10)
     large, large_prop = expected_shares(110, 245, 10)
-    assert 9 * small + large == Fraction(95, 100)
-    assert 9 * small_prop + large_prop == Fraction(95, 100)
+    assert 9 * small + large == Fraction(925, 1000)
+    assert 9 * small_prop + large_prop == Fraction(925, 1000)
     assert small > small_prop and large < large_prop
     assert expected_shares(15, 150, 10)[0] == expected_shares(15, 150, 10)[1]
     print(f"{count} integer allocation checks passed.")
     for rate, fair, prop in ((15, small, small_prop), (110, large, large_prop)):
-        print(f"{rate} TH/s: FAIR PAY {float(fair*100):.5f}%; PROP (5%) {float(prop*100):.5f}%")
-    print("Combined expected miner share: 95% in both models.")
+        print(f"{rate} TH/s: FAIR PAY {float(fair*100):.5f}%; PROP (7.5%) {float(prop*100):.5f}%")
+    print("Combined expected miner share: 92.5% in both models.")
 
 
 if __name__ == "__main__":
