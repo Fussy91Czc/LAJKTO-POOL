@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technical and Economic Whitepaper
 
-**Document version:** 1.2.0  
+**Document version:** 1.3.0  
 **Date:** 30 November 2026  
 **Operator:** LAJKTO POOL  
 **Deployed FAIR PAY reward policy:** v0.7.2 (82.5/10/7.5)  
@@ -343,7 +343,45 @@ With the finder share fixed at 10%, the equal-share budget is 90% minus the curr
 
 The intermediate stages illustrate direction, not a dated schedule. At the target, an additional 5.5 percentage points of each actual block reward go to eligible miners' equal-share budget. Existing economic scenarios in this whitepaper use the current 7.5% fee, not a forecast of the future 2% policy.
 
-## 11. Conclusion
+## 11. FRIDAY COMMUNITY BONUS — public commitment
+
+### Founder's public pledge
+
+I, FussyCraft, founder of LAJKTO, publicly commit to returning **10% of the positive, actually realized weekly net operating surplus of LAJKTO FAIR PAY** to its active, qualifying miners every Friday.
+
+The more PRL the pool has left after all legitimate operating expenses and other applicable commitments have been covered, the more it returns to the active mining community. This is separate from the regular block allocation, the finder bonus, the proposed daily shared fund and performance incentives, and remains part of the public commitment as the pool fee is gradually reduced toward 2%.
+
+**FussyCraft | Founder of LAJKTO | 30 November 2026**
+
+### Settlement rule
+
+- The calculation uses only realized, mature, available FAIR PAY operator fee proceeds attributable to the closed weekly period, net of documented operating expenses, network payment fees, applicable bonus commitments, other liabilities and necessary reserve top-ups. Previous losses and unfunded obligations must be accounted for before declaring a distributable surplus. Do not count projected rewards, miner entitlements, the unallocated block reward reserve, deposits or unrealized token appreciation. Do not count revenue or costs twice.
+- If the resulting net surplus is positive, allocate 10% to the Friday community bonus. If the result is zero or negative, there is no new Friday bonus. The remaining 90% is retained by the operator after this distribution. Amounts are calculated in integer grains, rounded down.
+- The bonus is shared equally among **active qualifying FAIR PAY miners only**, one eligible wallet per verified participant, regardless of individual hashrate above the qualification threshold. Historic or inactive wallets, SOLO-only participants and duplicate identities do not qualify. The ordinary FAIR PAY gate of at least 15 TH/s and 60 minutes of evidenced active mining applies. A proposed additional weekly eligibility check is verified work during the closed week and active qualification at its Friday cutoff; precise time-window and identity-verification implementation must be completed and disclosed before activation.
+- Proposed accounting week: Friday 00:00 UTC to the next Friday 00:00 UTC, with the completed period evaluated and its allocation announced on Friday. Each period is settled once, with an immutable eligibility snapshot and no double credit. If nobody qualifies, earmark any calculated community allocation separately until a later eligible settlement; never treat it as additional operator income or count it a second time. Rounding remainders remain earmarked for the community.
+- Publish aggregate weekly realized fee revenue, documented deductions, net surplus, the 10% community allocation, eligible wallet count and settlement status, without disclosing private personal information. Distinguish Friday allocation from confirmed on-chain payment. The existing minimum payout is 0.5 PRL; small entitlements may accumulate before transfer under the approved settlement integration.
+- The weekly distribution must also be included in the monthly DYNAMIC POOL FEE sustainability review. Fee reductions cannot assume this commitment is absent.
+
+For a positive weekly net surplus S in grains and N qualifying recipients:
+
+    W = floor(max(0, S) / 10)
+    each = floor(W / N) if N > 0 else 0
+    retained = max(0, S) - W
+
+W is the community budget before per-wallet rounding; any undistributed part is earmarked for the community. The following examples refer to net pool proceeds after deductions, **not assumed block rewards**.
+
+| Weekly net surplus | Community bonus (10%) | Remaining surplus (90%) |
+|---:|---:|---:|
+| 0 PRL | 0 PRL | 0 PRL |
+| 100 PRL | 10 PRL | 90 PRL |
+| 200 PRL | 20 PRL | 180 PRL |
+| 1,000 PRL | 100 PRL | 900 PRL |
+
+For example, 200 PRL of net surplus and 100 qualifying active miners yield 20 PRL for the community, or 0.2 PRL per eligible wallet before rounding. This is an illustration of the accounting rule, not a forecast of weekly profit.
+
+**Status:** Public commitment published. The weekly bonus calculation, participant-level eligibility, isolated ledger, audit and payout integration are not yet deployed. No automatic Friday payment or accrual is claimed to be running. Existing reward policy remains unchanged. Prior economic scenario tables in Section 9 show balances before this new weekly surplus distribution and other expenses, not the operator's final profit.
+
+## 12. Conclusion
 
 FAIR PAY is a voluntary, explicitly redistributive alternative. It does not claim that a lower hashrate generates more work, that every miner earns more, or that its economics are universally superior. It aims to change how actual collective mining rewards are shared among verified eligible wallets while preserving a finder incentive. Its success depends on honest participation, economically sustainable operation, effective controls and real publicly observable results.
 

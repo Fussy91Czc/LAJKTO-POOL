@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technische und wirtschaftliche Zusammenfassung
 
-**Dokumentversion 1.2.0 · 30.11.2026**  
+**Dokumentversion 1.3.0 · 30.11.2026**  
 [Vollständiges englisches Whitepaper](WHITEPAPER.md) · [Tschechisch](WHITEPAPER.cs.md) · [Live-Pool](https://lajkto.eu/pool/prl/?mode=fairpay&lang=de) · [API](API.md)
 
 FAIR PAY ist ein freiwilliges alternatives Modell zur Verteilung tatsächlicher Pearl-Blockbelohnungen. Es ist weder PPS noch eine Renditegarantie und erzeugt keine zusätzlichen Belohnungen.
@@ -163,6 +163,38 @@ Sobald ein nachhaltiger positiver Betriebsüberschuss und die Tragfähigkeit der
 | Ziel | 88 % | 10 % | 2 % |
 
 Die Beispiele sind kein Zeitplan. Änderungen müssen versioniert, getestet und vorab angekündigt werden. Die derzeitige Gebühr bleibt bei 7,5 %, SOLO bei 0,25 %. Beide Werbekampagnen bleiben bis zur gesicherten Finanzierung und verifizierten Abrechnung deaktiviert. Die Wirtschaftstabellen basieren weiterhin auf der aktiven Gebühr.
+
+## FRIDAY COMMUNITY BONUS: öffentliche Verpflichtung
+
+Ich, FussyCraft, Gründer von LAJKTO, verpflichte mich öffentlich, jeden Freitag **10 % des positiven, tatsächlich realisierten wöchentlichen Netto-Betriebsüberschusses von LAJKTO FAIR PAY** an seine aktiven, berechtigten Miner zurückzugeben.
+
+Je mehr PRL nach allen berechtigten Betriebskosten und Verpflichtungen verbleiben, desto mehr erhält die aktive Mining-Gemeinschaft zurück. Dieser Bonus ist zusätzlich zu den normalen Blockbelohnungen, dem Finderbonus und den geplanten Tages- und Leistungsboni vorgesehen. Die Verpflichtung bleibt auch während der schrittweisen Senkung der Poolgebühr auf das Ziel von 2 % bestehen.
+
+**FussyCraft | Gründer von LAJKTO | 30. November 2026**
+
+### Abrechnungsregel
+
+Nur tatsächlich erzielte, gereifte und verfügbare FAIR-PAY-Gebühren des abgeschlossenen Wochenzeitraums zählen. Dokumentierte Betriebskosten, Netzwerkgebühren, Bonusverpflichtungen, weitere Verbindlichkeiten und notwendige Reserveauffüllungen werden abgezogen. Vorherige Verluste und ungedeckte Verpflichtungen sind zu berücksichtigen. Keine prognostizierten Einnahmen, Miner-Ansprüche, nicht zugeteilten Blockreserven, Einlagen oder unrealisierten Kursgewinne. Einnahmen und Kosten nicht doppelt zählen.
+
+Bei positivem Nettoüberschuss werden 10 % gleichmäßig unter **ausschließlich aktiven, berechtigten FAIR-PAY-Minern** verteilt; 90 % verbleiben beim Pool. Bei null oder negativem Überschuss entsteht kein neuer Bonus. Eine berechtigte Wallet je verifiziertem Teilnehmer. Inaktive historische Wallets, reine SOLO-Miner und doppelte Identitäten sind ausgeschlossen. Die normalen FAIR-PAY-Anforderungen von mindestens 15 TH/s und 60 Minuten nachgewiesener Aktivität gelten. Vorgeschlagen ist zusätzlich nachgewiesene Arbeit in der abgeschlossenen Woche und aktive Berechtigung am Freitag zur Abrechnung. Die genaue Zeit- und Personenprüfung muss vor Aktivierung veröffentlicht und umgesetzt werden.
+
+Vorgeschlagener Zeitraum: Freitag 00:00 UTC bis zum nächsten Freitag 00:00 UTC. Abrechnung und Bekanntgabe am Freitag, einmal je Zeitraum, mit eingefrorener Berechtigung und Abrundung auf ganze Grains. Falls keine Wallet berechtigt ist, bleibt der Gemeinschaftsanteil für eine spätere berechtigte Abrechnung zweckgebunden; Rundungsreste ebenfalls. Keine doppelte Anrechnung oder Übernahme als Betreibereinnahme.
+
+    W = floor(max(0, S) / 10)
+    Anteil = floor(W / N), wenn N > 0, sonst 0
+
+S ist der Nettoüberschuss in Grains, N die Anzahl berechtigter Wallets. W ist der Gemeinschaftsfonds. Die nachfolgenden Beispiele sind Nettoüberschüsse nach Abzügen, keine angenommenen Blockbelohnungen.
+
+| Nettoüberschuss/Woche | Gemeinschaft (10 %) | Pool (90 %) |
+|---:|---:|---:|
+| 0 PRL | 0 PRL | 0 PRL |
+| 100 PRL | 10 PRL | 90 PRL |
+| 200 PRL | 20 PRL | 180 PRL |
+| 1.000 PRL | 100 PRL | 900 PRL |
+
+Bei 200 PRL Nettoüberschuss und 100 aktiven berechtigten Minern erhält jede Wallet 0,2 PRL vor Rundung. Aggregierte Wochenabrechnung, Abzüge, Bonus, Wallet-Anzahl und Auszahlungsstatus werden veröffentlicht, ohne private Daten offenzulegen. Eine Freitagsgutschrift ist keine bestätigte Blockchain-Zahlung. Kleine Ansprüche können bis zur bestehenden Mindestauszahlung von 0,5 PRL angesammelt werden. Der Wochenbonus muss auch bei der monatlichen Prüfung zur Gebührensenkung berücksichtigt werden.
+
+**Status:** Öffentliche Verpflichtung veröffentlicht. Teilnehmerprüfung, getrennte Buchhaltung, Audit und Zahlungsintegration sind noch nicht produktiv. Keine automatischen Freitagszahlungen oder Gutschriften aktiv. Die bestehende Blockregel bleibt unverändert. Die bisherigen Wirtschaftstabellen zeigen Beträge vor diesem neuen Wochenbonus und weiteren Kosten, nicht den endgültigen Gewinn.
 
 ## Grenzen und Überprüfung
 

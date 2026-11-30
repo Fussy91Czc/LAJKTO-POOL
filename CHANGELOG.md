@@ -1,5 +1,11 @@
 # LAJKTO POOL documentation changelog
 
+## 1.0.5 | 2026-11-30
+
+- Publish whitepaper v1.3.0: FussyCraft's public Friday community commitment to return 10% of positive realized weekly net FAIR PAY surplus to active qualifying miners only.
+- Document the proposed Friday accounting cutoff, eligibility and audit safeguards; include the weekly commitment in fee-reduction reviews. Distinguish weekly accrual from on-chain payment and existing economic projections from final profit.
+- No production reward, hardware or automatic payment changes; weekly settlement remains to be implemented.
+
 ## 1.0.4 | 2026-11-30
 
 - Publish whitepaper v1.2.0: FussyCraft's public conditional commitment to gradually reduce the FAIR PAY fee toward 2%, with financial review and transparent reporting.

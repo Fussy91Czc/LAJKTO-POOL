@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technický a ekonomický whitepaper
 
-**Verze dokumentu:** 1.2.0 · **Datum:** 30. 11. 2026  
+**Verze dokumentu:** 1.3.0 · **Datum:** 30. 11. 2026  
 **Provozovatel:** LAJKTO POOL · **FAIR PAY:** v0.7.2 · **SOLO:** v0.7.1
 
 [Úplný anglický whitepaper](WHITEPAPER.md) · [Živý pool a pravidla](https://lajkto.eu/pool/prl/?mode=fairpay&lang=cs) · [API](API.md) · [Ověřitelný matematický model](fairpay_model.py)
@@ -277,7 +277,45 @@ Při zachovaném 10% bonusu nálezce platí: rovný podíl = 90 % minus aktuáln
 
 Mezikroky ukazují směr, nikoli časový harmonogram. Při cílové provizi připadne do rovného podílu o 5,5 procentního bodu více z každé skutečné blokové odměny než dnes. Dosavadní ekonomické tabulky whitepaperu používají současnou aktivní provizi, nikoli budoucí 2 %.
 
-## 11. Závěr
+## 11. FRIDAY COMMUNITY BONUS: veřejný závazek
+
+### Veřejný příslib zakladatele
+
+Já, FussyCraft, zakladatel projektu LAJKTO, se veřejně zavazuji, že každý pátek vrátíme **10 % kladného, skutečně dosaženého čistého týdenního provozního přebytku LAJKTO FAIR PAY** jeho aktivním kvalifikovaným těžařům.
+
+Čím více PRL poolu zbude po odečtení všech oprávněných provozních nákladů a dalších příslušných závazků, tím více vrátíme aktivní těžební komunitě. Jde o samostatnou odměnu nad rámec běžných blokových odměn, bonusu nálezce, připravovaného společného denního fondu a výkonnostních bonusů. Závazek platí i při postupném snižování provize poolu k cílovým 2 %.
+
+**FussyCraft | Zakladatel LAJKTO | 30. listopadu 2026**
+
+### Pravidlo vypořádání
+
+- Započítat pouze skutečně získané, zralé a dostupné příjmy FAIR PAY z provozních provizí za uzavřené týdenní období. Odečíst zdokumentované provozní náklady, síťové poplatky za výplaty, příslušné bonusové závazky, další závazky a nezbytné doplnění rezerv. Před vyhlášením rozdělitelného přebytku zohlednit předchozí ztráty a nekryté závazky. Nepočítat očekávané budoucí bloky, nároky těžařů, nerozdělenou rezervu blokových odměn, vklady ani nerealizovaný růst ceny PRL. Příjmy ani výdaje nezapočítávat dvakrát.
+- Z kladného čistého přebytku vyčlenit 10 % pro páteční komunitní bonus. Pokud je výsledek nulový nebo záporný, nový bonus nevzniká. Zbývajících 90 % přebytku zůstává poolu. Výpočet v celých grains, zaokrouhlení dolů.
+- Bonus se dělí rovným dílem **výhradně mezi aktivní kvalifikované těžaře FAIR PAY**, jedna způsobilá peněženka na ověřeného účastníka, bez rozdílu výkonu nad kvalifikační hranicí. Historické neaktivní peněženky, těžaři výhradně v režimu SOLO a duplicitní identity nemají nárok. Platí běžná kvalifikace FAIR PAY: nejméně 15 TH/s a 60 minut doložené aktivní těžby. Návrh doplňující týdenní kvalifikace: ověřená práce v uzavřeném týdnu a aktivní kvalifikace při páteční uzávěrce. Přesná implementace časové podmínky a ověření osob musí být dokončena a zveřejněna před aktivací.
+- Navržené účetní období: od pátku 00:00 UTC do následujícího pátku 00:00 UTC, vyhodnocení uzavřeného týdne a oznámení přídělu v pátek. Každý týden vypořádat jen jednou s neměnným záznamem kvalifikace. Pokud nikdo nesplní podmínky, vypočtený komunitní příděl odděleně vyhradit pro pozdější způsobilé vypořádání; nepřevádět ho do příjmů poolu ani nezapočítat podruhé. Zaokrouhlovací zbytky zůstanou vyhrazené komunitě.
+- Zveřejnit týdenní souhrn skutečných provizí, zdokumentovaných odpočtů, čistého přebytku, 10% komunitní odměny, počtu způsobilých peněženek a stavu vypořádání, bez soukromých osobních údajů. Rozlišovat páteční připsání nároku a potvrzenou platbu na blockchainu. Při stávajícím minimu výplaty 0,5 PRL se mohou menší nároky kumulovat do dosažení výplatní hranice podle schválené integrace.
+- Týdenní komunitní bonus zahrnout rovněž do měsíčního posouzení udržitelnosti DYNAMIC POOL FEE. Snižování provize nesmí předpokládat, že tento závazek neexistuje.
+
+Je-li S čistý týdenní přebytek v grains a N počet způsobilých účastníků:
+
+    W = floor(max(0, S) / 10)
+    podíl = floor(W / N), pokud N > 0, jinak 0
+    zůstatek poolu = max(0, S) - W
+
+W je komunitní fond před zaokrouhlením jednotlivých přídělů; nerozdělená část zůstane vyhrazená komunitě. Příklady představují čisté příjmy poolu po odpočtech, **nikoliv smyšlené blokové odměny**.
+
+| Čistý přebytek za týden | Komunitní bonus (10 %) | Zbývá poolu (90 %) |
+|---:|---:|---:|
+| 0 PRL | 0 PRL | 0 PRL |
+| 100 PRL | 10 PRL | 90 PRL |
+| 200 PRL | 20 PRL | 180 PRL |
+| 1 000 PRL | 100 PRL | 900 PRL |
+
+Příklad: při čistém přebytku 200 PRL a 100 aktivních kvalifikovaných těžařích připadne komunitě 20 PRL, tedy 0,2 PRL každé způsobilé peněžence před zaokrouhlením. Jde o vysvětlení pravidla, nikoli odhad týdenního zisku.
+
+**Stav:** Veřejný závazek zveřejněn. Výpočet týdenního bonusu, ověření účastníků, oddělené účetnictví, audit a výplatní integrace zatím nejsou nasazeny. Automatické páteční připsání ani platby nejsou prohlašovány za aktivní. Stávající bloková politika se nemění. Dřívější ekonomické tabulky v kapitole 9 vyjadřují zůstatky před tímto novým týdenním přerozdělením a dalšími náklady, nikoli konečný zisk poolu.
+
+## 12. Závěr
 
 FAIR PAY je jiný způsob rozdělení skutečné odměny, nikoliv univerzální náhrada PROP nebo PPS. Nezvyšuje celkovou odměnu poolu matematickým trikem. O jeho úspěchu rozhodne dlouhodobá dobrovolná účast, důvěryhodné ověření práce, ekonomická udržitelnost a skutečné výsledky. Věcná kritika je vítána.
 

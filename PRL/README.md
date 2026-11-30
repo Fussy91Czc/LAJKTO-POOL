@@ -49,7 +49,7 @@ The [technical and economic whitepaper](WHITEPAPER.md) documents exact integer a
 
 Shared daily fund: 3 PRL below 50 PH/s, 5 PRL from 50 PH/s, 10 PRL above 100 PH/s (maximum; highest applicable tier only). Separate performance incentives under consideration: 0.05 PRL/day above 80 TH/s, 0.1 PRL/day above 500 TH/s, capped at 0.1 PRL/day per participant, with no upper individual hashrate limit. Every eligible wallet above 500 TH/s qualifies for the highest nominal tier when the campaign is active and all conditions are met. The distinct aggregate campaign cutoff remains 500 PH/s total FAIR PAY hashrate. Neither promotion is enabled or a current guaranteed payment. Funding, verified daily activity, participant identity controls and settlement must be completed before activation. Regular mining entitlements are never used as promotion funds.
 
-## Reproducible economics (whitepaper v1.2.0)
+## Reproducible economics (whitepaper v1.3.0)
 
 [English whitepaper](WHITEPAPER.md#9-economic-scale-miner-profitability-and-proposed-incentives) · [Český whitepaper](WHITEPAPER.cs.md) · [Deutsche Zusammenfassung mit Wirtschaftstabellen](WHITEPAPER.de.md) · [Economic inputs, 2026-11-30](economic_snapshot.json) · [Standalone economic scenario calculator](fairpay_economics.py).
 
@@ -58,3 +58,7 @@ The expanded whitepaper separates deployed block rewards from both inactive bonu
 ## DYNAMIC POOL FEE — public founder commitment
 
 FussyCraft publicly commits to progressively reducing the FAIR PAY fee from 7.5% to a target of 2% when actual confirmed fee revenue can sustainably fund operations, applicable bonuses and reserves with a positive operating balance. Each reduction increases the equal-share allocation while keeping the finder bonus at 10%. See the [English public pledge and review rule](WHITEPAPER.md#10-dynamic-pool-fee--public-commitment), [Czech version](WHITEPAPER.cs.md#10-dynamic-pool-fee-veřejný-závazek) and [German summary](WHITEPAPER.de.md#dynamic-pool-fee-öffentliche-verpflichtung). The active fee remains 7.5%; no reduction or promotional payout is activated by this documentation update.
+
+## FRIDAY COMMUNITY BONUS — public founder commitment
+
+Every Friday, 10% of actual positive weekly net FAIR PAY operator surplus after documented costs, bonus commitments, liabilities and required reserve top-ups is earmarked for equal distribution among active qualifying FAIR PAY miners only. Inactive historical wallets and SOLO-only miners do not qualify. A net weekly surplus of 200 PRL yields a community fund of 20 PRL, not an assumed block reward. The pledge also applies as fees fall toward 2%. See the [English rules](WHITEPAPER.md#11-friday-community-bonus--public-commitment), [Czech rules](WHITEPAPER.cs.md#11-friday-community-bonus-veřejný-závazek) and [German rules](WHITEPAPER.de.md#friday-community-bonus-öffentliche-verpflichtung). The public commitment is published; the weekly settlement and payment system is not yet active. Existing economic tables precede this weekly allocation and further expenses.
