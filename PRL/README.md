@@ -48,3 +48,9 @@ The [technical and economic whitepaper](WHITEPAPER.md) documents exact integer a
 ## Planned promotional campaign (not active)
 
 Shared daily fund: 3 PRL below 50 PH/s, 5 PRL from 50 PH/s, 10 PRL above 100 PH/s (maximum; highest applicable tier only). Separate performance incentives under consideration: 0.05 PRL/day above 80 TH/s, 0.1 PRL/day above 500 TH/s, capped at 0.1 PRL/day per participant, only up to 500 PH/s total FAIR PAY hashrate. Neither promotion is enabled or a current guaranteed payment. Funding, verified daily activity, participant identity controls and settlement must be completed before activation. Regular mining entitlements are never used as promotion funds.
+
+## Reproducible economics (whitepaper v1.1.0)
+
+[English whitepaper](WHITEPAPER.md#9-economic-scale-miner-profitability-and-proposed-incentives) · [Český whitepaper](WHITEPAPER.cs.md) · [Deutsche Zusammenfassung mit Wirtschaftstabellen](WHITEPAPER.de.md) · [Economic inputs, 2026-11-30](economic_snapshot.json) · [Standalone economic scenario calculator](fairpay_economics.py).
+
+The expanded whitepaper separates deployed block rewards from both inactive bonus proposals, models block-discovery probability, 50,000-wallet economics, competing proportional rewards, electricity, fee funding and stress scenarios. It uses a dated external statistics snapshot and derives the mean observed emission per block rather than assuming a fixed reward. No personal or non-pool income is part of the operating model.

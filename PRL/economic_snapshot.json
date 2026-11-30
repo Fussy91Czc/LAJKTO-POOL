@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "observed_date": "2026-11-30",
+  "source": "https://pearlsonar.com/pools",
+  "source_chain_tip": 150554,
+  "reported_network_hashrate_eh_s": "98.16",
+  "reported_blocks_24h": 443,
+  "reported_emission_24h_prl": 943945,
+  "source_coverage_note": "Provider labels the hashrate as 98% on listed pools; treated as a reported network-rate estimate, not independently reconstructed network work.",
+  "price_czk_per_prl": "37",
+  "price_note": "Illustrative valuation assumption, not a quoted exchange rate.",
+  "period_days": 30,
+  "comparison_proportional_fee_bps": 100,
+  "electricity_czk_per_kwh": "5",
+  "illustrative_system_power_w": 100,
+  "assumptions": [
+    "Stationary network work rate and issuance, homogeneous accepted-work units, 24-hour operation, all modeled wallets eligible, no orphan losses or downtime.",
+    "Promotional scenarios assume separately funded, activated campaigns; neither promotion is active at publication.",
+    "Expected reward basis is reported emission divided by observed blocks, not a fixed protocol subsidy or guaranteed coinbase.",
+    "The pool is included in the modeled network rate; if all work is incremental, increase network denominator accordingly."
+  ]
+}

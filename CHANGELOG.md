@@ -1,5 +1,11 @@
 # LAJKTO POOL documentation changelog
 
+## 1.0.3 | 2026-11-30
+
+- Publish FAIR PAY whitepaper v1.1.0 with updated economic analysis in English and Czech and equivalent economic tables in the German summary.
+- Include reproducible dated network inputs, verified arithmetic reference, 10–100,000-wallet scale, 50,000-wallet profitability, electricity and performance-incentive funding stress tests.
+- Keep active 82.5/10/7.5 reward policy distinct from disabled 3/5/10 daily fund and proposed 0.05/0.1 individual incentive with 500 PH/s cutoff. No runtime, payout or hardware changes.
+
 ## 1.0.2 | 2026-11-30
 
 - Synchronize deployed FAIR PAY v0.7.2: 82.5% equal, 10% finder, 7.5% operator; SOLO 0.25% unchanged.

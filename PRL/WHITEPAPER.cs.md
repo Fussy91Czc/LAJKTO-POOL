@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technický a ekonomický whitepaper
 
-**Verze dokumentu:** 1.0.1 · **Datum:** 30. 11. 2026  
+**Verze dokumentu:** 1.1.0 · **Datum:** 30. 11. 2026  
 **Provozovatel:** LAJKTO POOL · **FAIR PAY:** v0.7.2 · **SOLO:** v0.7.1
 
 [Úplný anglický whitepaper](WHITEPAPER.md) · [Živý pool a pravidla](https://lajkto.eu/pool/prl/?mode=fairpay&lang=cs) · [API](API.md) · [Ověřitelný matematický model](fairpay_model.py)
@@ -105,7 +105,146 @@ Záznam nasazení FAIR PAY v0.7.0 uvádí 247 úspěšných automatizovaných te
 
 Při kontrole veřejného API oba režimy hlásily připravenost, aktivní těžbu a výplaty, aktuální statistiky, avšak nula nalezených bloků a vyplacených grains. Stav API zůstával development. Úspěšnou produkční výplatu z nových pravidel tato kontrola nedokládá. Je nutné ji prokázat skutečnými bloky a potvrzenými platbami.
 
-## 9. Závěr
+## 9. Ekonomika růstu, rentabilita těžařů a navrhované bonusy
+
+### 9.1 Opakovatelný referenční scénář
+
+Zdroj: [PearlSonar – statistiky poolů](https://pearlsonar.com/pools), odečet 30. 11. 2026, zobrazená výška sítě 150 554. Poskytovatel uváděl odhad síťového výkonu **98,16 EH/s**, **443 bloků** a **943 945 PRL emise** za posledních 24 hodin. U výkonu uváděl pokrytí 98 % na sledovaných poolech; jde o převzatý odhad, nikoliv vlastní rekonstrukci celé sítě. [Pearlchain.live](https://pearlchain.live/hashrate) vysvětluje ekvivalentní jednotky práce a přizpůsobování obtížnosti. Čísla se mění. Přesné vstupy ukládáme do [economic_snapshot.json](economic_snapshot.json), přepočet umožňuje [fairpay_economics.py](fairpay_economics.py).
+
+Emise dělená počtem bloků dává **2 130,801354 PRL na blok v průměru**. Jde o odvozenou průměrnou emisi, NIKOLIV o smyšlenou pevnou blokovou odměnu, garanci nebo pozorovaný blok LAJKTO. Skutečná coinbase může být odlišná, mimo jiné kvůli poplatkům. Účetnictví vždy pracuje se skutečnou odměnou přijatého bloku.
+
+Předpokládáme 30 dní, neměnný síťový výkon G = 98 160 000 TH/s, D = 443 bloků/den, I = 943 945 PRL/den, srovnatelné jednotky ověřené práce, nepřetržitou těžbu a N stále způsobilých peněženek. H = výkon poolu v TH/s, a = H/N průměrný výkon, h = výkon zkoumaného těžaře. Pool je zahrnut v G; při skutečně novém výkonu je nutné zvětšit jmenovatel. Cena 37 Kč/PRL, elektřina 5 Kč/kWh a spotřeba 100 W včetně příslušného podílu PC jsou ilustrativní předpoklady, nikoli ověřený kurz, tarif ani spotřeba konkrétní GPU. Běžný proporcionální pool s 1% poplatkem je srovnávací model.
+
+    očekávané bloky za T dní = T * D * H / G
+    šance alespoň na jeden blok ≈ 1 - exp(-očekávané bloky)
+    očekávaná odměna celého poolu = T * I * H / G
+    očekávaný rovný podíl = T * I/G * 0,825 * a
+    očekávaný bonus nálezce = T * I/G * 0,10 * h
+    očekávaná odměna PROP s 1% poplatkem = T * I/G * 0,99 * h
+    hrubá očekávaná provize = T * I/G * 0,075 * H
+
+Jde o stacionární aproximaci s Poissonovým počtem nálezů. Změny obtížnosti, emise, účasti, kvalifikace, výpadky a osiřelé bloky mění výsledek. Model počítá očekávané nároky, nikoliv výplatní termín. Zaokrouhlení v tabulkách slouží pouze prezentaci.
+
+### 9.2 Připravovaná bonusová kampaň – NEAKTIVNÍ
+
+Aktivní blokové odměny: 82,5 % rovný podíl, 10 % nálezce, 7,5 % pool. Níže uvedené bonusy jsou navržené samostatné pobídky, nikoliv aktuálně garantované platby nebo srážky z odměn těžařů.
+
+| Celkový ověřený výkon FAIR PAY | Společný fond denně | Maximálně za 30 dní v pásmu |
+|---|---:|---:|
+| Pod 50 PH/s | 3 PRL | 90 PRL |
+| 50–100 PH/s včetně | 5 PRL | 150 PRL |
+| Nad 100 PH/s | 10 PRL | 300 PRL |
+
+Společný fond je pro celý tým, ne pro každého. Od 50 PH/s včetně platí 5 PRL, při přesně 100 PH/s stále 5 PRL. Nejvyšší příslušné pásmo se nepřičítá k nižším. Při ilustrativním kurzu stojí měsíc 3 330 / 5 550 / 11 100 Kč. Podíl jednotlivce = denní fond / počet způsobilých účastníků, zaokrouhleno dolů v grains. Pokud nikdo nesplní podmínky, nic se nepřidělí; automatický převod zbytků do dalšího dne se nepředpokládá.
+
+| Ověřený výkon účastníka | Individuální výkonnostní bonus denně | Maximálně za 30 dní |
+|---|---:|---:|
+| Do 80 TH/s včetně | 0 | 0 |
+| Nad 80 až 500 TH/s včetně | 0,05 PRL | 1,5 PRL |
+| Nad 500 TH/s | 0,1 PRL | 3 PRL |
+
+Bonusy se nesčítají, strop je 0,1 PRL/den na účastníka. Výkonnostní bonus platí jen při souhrnném výkonu FAIR PAY do 500 PH/s včetně; nad tuto hranici se vypíná. Společný fond pokračuje podle svého pásma. Návrh: vyhodnotit ověřený průměr dokončeného UTC dne, přepočítávat pásma každý den i směrem dolů, zmrazit kvalifikaci a závazky za den. Způsob měření, ověření osob, minimální denní aktivita, financování a výplatní integrace ještě nejsou dokončené. Hodinová bloková kvalifikace neprokazuje celodenní těžbu. Automatické připisování ani výplaty kampaně nejsou zapnuté.
+
+Před garantovaným bonusem je nutné vyčlenit skutečně dostupné potvrzené prostředky na celé slíbené období, poplatky i provozní rezervy. Pouze vlastní prostředky poolu nebo samostatně poskytnutý propagační fond, nikdy nároky těžařů ani nerozdělená rezerva blokových odměn. Případný finanční strop či poměrné krácení musí být předem zveřejněnou podmínkou, ne dodatečnou změnou již získaných nároků. Strop z dostupných provizí je návrh ochrany, nikoli schválené aktivní pravidlo. Před vyčerpáním prostředků ukončit nové závazky. Zajistit audit, jedinečné vypořádání dne, odolnost proti dvojímu započtení a ověření jedné osoby / jedné způsobilé peněženky.
+
+### 9.3 Růst od 10 do 100 000 způsobilých peněženek
+
+Homogenní model: každý těžař 15 TH/s, výkonnostní bonus nulový. Provize je výhradně příjem poolu, nikoliv jiné příjmy. Náklad společného fondu předpokládá jeho plné financování a aktivaci po celý měsíc.
+
+| Způsobilé peněženky | Pool PH/s | Očekávané bloky / 30 dní | Šance ≥1 blok | Provize PRL | Společný fond PRL | Provize po fondu PRL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 0,150 | 0,020 | 2,01% | 3,25 | 90 | -86,75 |
+| 100 | 1,500 | 0,203 | 18,38% | 32,46 | 90 | -57,54 |
+| 500 | 7,500 | 1,015 | 63,78% | 162,28 | 90 | 72,28 |
+| 1 000 | 15,000 | 2,031 | 86,88% | 324,55 | 90 | 234,55 |
+| 1 500 | 22,500 | 3,046 | 95,25% | 486,83 | 90 | 396,83 |
+| 10 000 | 150,000 | 20,309 | >99.99% | 3 245,53 | 300 | 2 945,53 |
+| 50 000 | 750,000 | 101,543 | >99.99% | 16 227,66 | 300 | 15 927,66 |
+| 100 000 | 1 500,000 | 203,087 | >99.99% | 32 455,32 | 300 | 32 155,32 |
+
+Jeden očekávaný blok za 30 dní vyžaduje asi 7,386 PH/s, ale znamená jen 63,2% šanci na alespoň jeden nález. Pro 95% šanci je potřeba asi 22,126 PH/s. Z referenčního průměrného bloku činí provize 159,81 PRL před náklady. Jeden takový skutečně nalezený a vypořádaný blok by pokryl měsíční fond 90 nebo 150 PRL, ale ne 300 PRL. Dva by pokryly 300 PRL před dalšími výdaji. Jde o model, nikoli jistotu. Při základním fondu 3 PRL/den se očekávané provize vyrovnají samotnému fondu přibližně u 4,160 PH/s, bez dalších nákladů.
+
+Při stejném průměrném výkonu dvojnásobný počet těžařů znamená dvojnásobnou očekávanou frekvenci bloků, ale poloviční rovný podíl na blok. Dlouhodobý očekávaný rovný příjem jednotlivce zůstává stejný. Pouhý růst počtu lidí tedy nezvyšuje výnos jednotlivce. Podíl ze společného fixního fondu s počtem účastníků klesá.
+
+### 9.4 Model 50 000 nepřetržitě způsobilých těžařů
+
+Rovný podíl na jednom skutečném bloku = 82,5 % / 50 000 = 0,00165 % jeho odměny. Při referenčním průměru by to bylo 0,03515822 PRL (asi 1,30 Kč). Skutečnou částku určí konkrétní blok a celočíselný výpočet. Počet 50 000 je hypotetická adopce, ne aktuální stav ani prokázaná kapacita serveru.
+
+| Průměr TH/s | Pool PH/s | Bloků/den | Bloků/30 dní | Provize PRL/30 dní |
+| --- | ---: | ---: | ---: | ---: |
+| 15 | 750 | 3,38 | 101,54 | 16 227,66 |
+| 30 | 1 500 | 6,77 | 203,09 | 32 455,32 |
+| 40 | 2 000 | 9,03 | 270,78 | 43 273,76 |
+| 60 | 3 000 | 13,54 | 406,17 | 64 910,64 |
+| 110 | 5 500 | 24,82 | 744,65 | 119 002,85 |
+
+Očekávaná hrubá měsíční odměna jedné způsobilé peněženky v PRL včetně statistického bonusu nálezce, bez obou propagačních bonusů:
+
+| Průměr TH/s | 15 TH/s | 30 TH/s | 60 TH/s |
+| --- | ---: | ---: | ---: |
+| 15 | 4,00 | n/a | n/a |
+| 30 | 7,57 | 8,01 | 8,87 |
+| 40 | 9,95 | 10,39 | 11,25 |
+| 60 | 14,71 | 15,15 | 16,01 |
+| 110 | 26,61 | 27,05 | 27,91 |
+
+n/a = nemožná kombinace: při přesném průměru 15 TH/s a minimu 15 TH/s nemůže být některá peněženka nad 15 TH/s, pokud jsou všechny ostatní také způsobilé. Vyšší průměr musí skutečně dodat účastníci.
+
+Při 50 000 způsobilých peněženkách je již minimální celkový výkon 750 PH/s. Individuální výkonnostní bonus se proto ve všech těchto scénářích VYPÍNÁ. Společný fond 10 PRL/den by přidal pouhých 0,006 PRL na peněženku za 30 dní, pokud bude aktivován a financován. Rozhodující je těžba, nikoli propagační fond.
+
+### 9.5 FAIR PAY versus běžný pool: 50 000 těžařů, průměr 40 TH/s
+
+Při 2 EH/s očekáváme 270,78 bloků za měsíc. Očekávaný rovný podíl je 9,5202 PRL měsíčně. Tabulka odděluje aktivní těžební pravidla a připravovanou kampaň. Příklad elektřiny: 100 W × 720 hodin × 5 Kč/kWh = 360 Kč za měsíc. Skutečná spotřeba závisí na zařízení a efektivitě.
+
+| Výkon TH/s | Rovný podíl PRL | Oček. nálezce PRL | FAIR PAY PRL | Plán. bonus PRL | Celkem Kč s bonusem | PROP 1 % Kč | FAIR PAY po elektřině Kč |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15 | 9,5202 | 0,4327 | 9,9530 | 0,006 | 368,48 | 158,51 | 8,48 |
+| 30 | 9,5202 | 0,8655 | 10,3857 | 0,006 | 384,49 | 317,02 | 24,49 |
+| 40 | 9,5202 | 1,1540 | 10,6742 | 0,006 | 395,17 | 422,70 | 35,17 |
+| 60 | 9,5202 | 1,7310 | 11,2512 | 0,006 | 416,52 | 634,05 | 56,52 |
+| 110 | 9,5202 | 3,1734 | 12,6936 | 0,006 | 469,89 | 1 162,42 | 109,89 |
+
+Poslední sloupec zahrnuje hypotetický financovaný bonus a odečítá pouze elektřinu. Bez kampaně je třeba odečíst i její korunovou hodnotu. Pro 15 TH/s vychází očekávaný příjem včetně kampaně 368,48 Kč oproti 158,51 Kč na modelovém 1% poolu. Po elektřině činí přebytek jen 8,48 Kč, před opotřebením. Při očekávaném počtu bloků, avšak bez vlastního bonusu nálezce, činí výsledek -7,53 Kč. Vlastní měsíční šance na nalezení bloku je u 15 TH/s jen 0,203 %. Vzácný bonus proto nelze zaměňovat za běžný měsíční příjem; také počet bloků poolu kolísá. Minimum 0,5 PRL a zralost ovlivňují termín výplaty.
+
+Bez kampaně je FAIR PAY výhodnější nebo shodný proti modelu s 1% poplatkem, když 0,825a + 0,10h ≥ 0,99h, tedy h ≤ (0,825/0,89)a. Při průměru 40 TH/s je hranice asi 37,08 TH/s. Nad ní model přináší vyšší hrubý očekávaný výnos na běžném poolu. Při shodném výkonu všech dostávají těžaři FAIR PAY 92,5 % hrubé proporcionální odměny, zatímco 1% pool 99 %. Nejde o nové peníze, ale přerozdělení. Silnější těžaři musí chtít dobrovolně spolupracovat; jejich příchod není jistý. Mezní cena elektřiny = hrubý příjem v Kč / spotřebované kWh. Rentabilita musí dále zahrnout hardware, chlazení, případné daně a další náklady.
+
+### 9.6 Financování výkonnostního bonusu a stresový test
+
+Při referenční výtěžnosti činí očekávaný příspěvek do 7,5% provize 0,000721229 PRL za 1 TH/s a den. Bonus 0,05 PRL si v průměru pokryje výkon přibližně 69,33 TH/s, bonus 0,1 PRL přibližně 138,65 TH/s. Druhá hranice je níže než skutečná kvalifikace nad 500 TH/s. Nejde o skutečně získaný příjem od jednotlivce, ale o jeho očekávaný příspěvek.
+
+| Výkon TH/s | Provize PRL/den | Výkonnostní bonus PRL/den | Zůstává PRL/den |
+| --- | ---: | ---: | ---: |
+| 15 | 0,01082 | 0,00 | 0,01082 |
+| 80 | 0,05770 | 0,00 | 0,05770 |
+| 81 | 0,05842 | 0,05 | 0,00842 |
+| 110 | 0,07934 | 0,05 | 0,02934 |
+| 250 | 0,18031 | 0,05 | 0,13031 |
+| 500 | 0,36061 | 0,05 | 0,31061 |
+| 501 | 0,36134 | 0,10 | 0,26134 |
+| 600 | 0,43274 | 0,10 | 0,33274 |
+| 1 000 | 0,72123 | 0,10 | 0,62123 |
+
+Tabulka platí do souhrnného limitu 500 PH/s a při plném financování. Provize musí pokrýt ještě společný fond a provoz. Stresové scénáře s identickým výkonem peněženek těsně pod nebo na 500 PH/s:
+
+| TH/s na peněženku | Peněženek | Pool PH/s | Provize PRL/30 dní | Výkonnostní bonus PRL | Společný fond PRL | Přebytek PRL | Přebytek při −25 % výnosu |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15 | 33 333 | 499,995 | 10 818,33 | 0,00 | 300 | 10 518,33 | 7 813,75 |
+| 81 | 6 172 | 499,932 | 10 816,97 | 9 258,00 | 300 | 1 258,97 | -1 445,27 |
+| 85 | 5 882 | 499,970 | 10 817,79 | 8 823,00 | 300 | 1 694,79 | -1 009,66 |
+| 110 | 4 545 | 499,950 | 10 817,36 | 6 817,50 | 300 | 3 699,86 | 995,52 |
+| 600 | 833 | 499,800 | 10 814,11 | 2 499,00 | 300 | 8 015,11 | 5 311,58 |
+
+Poslední sloupec počítá s poklesem očekávané výtěžnosti provize o 25 % na TH/s, například kvůli vyšší obtížnosti či nižší emisi, při nezměněných bonusových závazcích. Je vidět, že samotná hranice 500 PH/s a provize 7,5 % nezaručují udržitelnost. Společný fond v těchto scénářích stojí 300 PRL/měsíc. Skutečný rozpočet se musí řídit již zralými a dostupnými provizemi, rezervou, provozními výdaji a závazky, nikoliv předpokládaným budoucím nálezem. Náklady výkonnostních bonusů nelze odvodit jen z průměru výkonu: záleží na celé skladbě účastníků.
+
+### 9.7 Zhodnocení a omezení
+
+Při 50 000 peněženkách a průměru 40 TH/s činí teoretická hrubá provize 43 273,76 PRL za 30 dní. Po hypotetickém společném fondu 300 PRL zbývá 42 973,76 PRL před provozem, síťovými poplatky, rezervami a dalšími náklady; individuální bonus je v tomto měřítku vypnut. Nejde o čistý ani skutečně dosažený zisk. Předpokládaná adopce je rozsáhlá a neprokázaná; pobídky mění složení těžařů a potřebujeme samostatné zátěžové testy ověřování práce, sítě, databáze a výplat.
+
+Pokud by celých 2 EH/s bylo skutečně novým výkonem sítě, použijeme G + 2 EH/s, což při neměnné emisi sníží odhady bloků i provize přibližně o 2 %. Vyšší nárůst konkurence, pokles emise nebo ceny PRL může mít mnohem větší dopad. Před finančním rozhodnutím je nutná aktualizace vstupů.
+
+FAIR PAY může zvýhodnit menší těžaře v dostatečně výkonném dobrovolném kolektivu. Kampaň může pomoci získat účastníky, ale nesmí slibovat nefinancované bonusy. Neprokazujeme, že každý vydělá na elektřinu, že silnější těžaři přijdou nebo že pool najde minimální počet bloků. Oba propagační bonusy zůstávají neaktivní, dokud nebude schváleno a ověřeno jejich oddělené financování a vypořádání. Referenční model není výplatní systém.
+
+## 10. Závěr
 
 FAIR PAY je jiný způsob rozdělení skutečné odměny, nikoliv univerzální náhrada PROP nebo PPS. Nezvyšuje celkovou odměnu poolu matematickým trikem. O jeho úspěchu rozhodne dlouhodobá dobrovolná účast, důvěryhodné ověření práce, ekonomická udržitelnost a skutečné výsledky. Věcná kritika je vítána.
 
