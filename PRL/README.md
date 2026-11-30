@@ -1,7 +1,7 @@
 # Pearl (PRL) mining pool
 
 **Operator:** LAJKTO POOL  
-[FAIR PAY dashboard](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en) · [SOLO dashboard](https://lajkto.eu/pool/prl/?mode=solo&lang=en) · [API reference](API.md)
+[FAIR PAY dashboard](https://lajkto.eu/pool/prl/?mode=fairpay&lang=en) · [SOLO dashboard](https://lajkto.eu/pool/prl/?mode=solo&lang=en) · [API reference](API.md) · [Technical whitepaper](WHITEPAPER.md) · [Česky](WHITEPAPER.cs.md)
 
 ## Mining modes
 
@@ -40,3 +40,7 @@ FAIR PAY is voluntary, not a guarantee of higher mining income. Additional hashr
 The public API reports both modes, including readiness, fees, wallet and worker counts, native hashrate metrics and block/payment statistics. It retains a development status field; integrations must read readiness and current statistics rather than inferring that all production payout paths have been proven by a real block. No dedicated normalized listing endpoint with verified CORS has yet been published.
 
 [API reference](API.md) · [All pools](../README.md)
+
+## Technical whitepaper
+
+The [technical and economic whitepaper](WHITEPAPER.md) documents exact integer allocation, eligibility, comparative economics, examples based on percentages of actual block rewards, settlement, verification and unresolved identity risks. Also available in [Czech](WHITEPAPER.cs.md), with a [German summary](WHITEPAPER.de.md) and a [standalone reproducible mathematical model](fairpay_model.py).
