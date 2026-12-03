@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technical and Economic Whitepaper
 
-**Document version:** 1.4.1  
+**Document version:** 1.4.2  
 **Date:** 3 December 2026  
 **Operator:** LAJKTO POOL  
 **Deployed FAIR PAY reward policy:** v0.7.2 (82.5/10/7.5)  
@@ -197,14 +197,16 @@ The deployed block policy remains 82.5% equal, 10% finder, 7.5% operator. Both p
 
 | Verified aggregate FAIR PAY rate | Planned shared fund/day | 30-day maximum at that tier |
 |---|---:|---:|
-| Below 5 PH/s (5,000 TH/s) | 0 PRL (Paused) | 0 PRL |
+| Below 5 PH/s (5,000 TH/s) | 1 PRL | 30 PRL |
 | 5 to below 50 PH/s | 3 PRL | 90 PRL |
 | 50–100 PH/s inclusive | 5 PRL | 150 PRL |
 | Above 100 PH/s | 10 PRL | 300 PRL |
 
-The shared bonus starts at 5,000 TH/s (5 PH/s), inclusive, and pauses below it. Use the verified average FAIR PAY hashrate for the completed UTC day, excluding SOLO. Short spikes and retroactive cancellation of earned rewards are excluded. This does not change standard block rewards or the separate performance bonus. The campaign remains disabled until funded and verified settlement is available.
+The shared promotional fund is 1 PRL/day below 5,000 TH/s (5 PH/s), and 3 PRL/day starts at 5 PH/s inclusive. Use the verified average FAIR PAY hashrate for the completed UTC day, excluding SOLO. Short spikes and retroactive cancellation of earned rewards are excluded. This does not change standard block rewards or the separate performance bonus. The campaign remains disabled until funded and verified settlement is available.
 
 At 5 PH/s the reference model expects 108.18 PRL in operator fees over 30 days against 90 PRL for the shared fund if paid every day: a mean margin of 18.18 PRL before costs. The probability of at least one pool block is about 49.2% over 30 days, so the campaign cannot rely on fees arriving in time.
+
+At 50 TH/s, the same model estimates 1.08 PRL in operator fees in 30 days against 30 PRL for the starter fund, a shortfall of about 28.92 PRL before costs. The 1 PRL/day tier covers itself in expectation near 1.39 PH/s before costs and separate incentives. With 56 PRL in dedicated available funds and no replenishment, the campaign can cover 56 starter days or 18 full days at 3 PRL/day, before fees.
 
 The shared fund is one daily pool-wide budget, not an amount for each miner. Highest applicable tier only; at 50 PH/s the 5 PRL tier starts, at exactly 100 PH/s it remains 5 PRL. The 10 PRL tier is the ceiling. At the example valuation the 30-day limits are 3,330 / 5,550 / 11,100 CZK. With N eligible recipients, the nominal individual shared bonus is the daily budget divided by N, rounded down in grains; no participants means no allocation. No automatic carryover is assumed.
 
@@ -224,8 +226,8 @@ The following homogeneous 15 TH/s scenario uses no other operator income. Perfor
 
 | Qualified wallets | Pool PH/s | Expected blocks / 30 d | P(≥1 block) | Fee PRL | Shared fund PRL | Fee less fund PRL |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 0.150 | 0.020 | 2.01% | 3.25 | 0 | 3.25 |
-| 100 | 1.500 | 0.203 | 18.38% | 32.46 | 0 | 32.46 |
+| 10 | 0.150 | 0.020 | 2.01% | 3.25 | 30 | -26.75 |
+| 100 | 1.500 | 0.203 | 18.38% | 32.46 | 30 | 2.46 |
 | 500 | 7.500 | 1.015 | 63.78% | 162.28 | 90 | 72.28 |
 | 1,000 | 15.000 | 2.031 | 86.88% | 324.55 | 90 | 234.55 |
 | 1,500 | 22.500 | 3.046 | 95.25% | 486.83 | 90 | 396.83 |

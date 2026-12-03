@@ -21,7 +21,7 @@ PROP_FEE = F(1, 100)
 
 
 def daily_fund(pool_th):
-    return 0 if pool_th < 5_000 else 10 if pool_th > 100_000 else 5 if pool_th >= 50_000 else 3
+    return 1 if pool_th < 5_000 else 10 if pool_th > 100_000 else 5 if pool_th >= 50_000 else 3
 
 
 def performance_bonus(miner_th, pool_th):
@@ -97,7 +97,7 @@ def homogeneous_stress(miner_th, *, cap_th=500_000, yield_factor=F(1)):
 
 def check():
     assert EQUAL + FINDER + FEE == 1
-    assert [daily_fund(x) for x in (0,1000,4999,5000,5001,49999,50000,100000,100001,1000000)] == [0,0,0,3,3,3,5,5,10,10]
+    assert [daily_fund(x) for x in (0,1000,4999,5000,5001,49999,50000,100000,100001,1000000)] == [1,1,1,3,3,3,5,5,10,10]
     assert [performance_bonus(x,500000) for x in (80,81,500,501,1000)] == [0,F(1,20),F(1,20),F(1,10),F(1,10)]
     assert performance_bonus(1000,500001) == 0
     a = scenario(10,15,15)
