@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technische und wirtschaftliche Zusammenfassung
 
-**Dokumentversion 1.4.0 · 03.12.2026**  
+**Dokumentversion 1.4.1 · 03.12.2026**  
 [Vollständiges englisches Whitepaper](WHITEPAPER.md) · [Tschechisch](WHITEPAPER.cs.md) · [Live-Pool](https://lajkto.eu/pool/prl/?mode=fairpay&lang=de) · [API](API.md)
 
 FAIR PAY ist ein freiwilliges alternatives Modell zur Verteilung tatsächlicher Pearl-Blockbelohnungen. Es ist weder PPS noch eine Renditegarantie und erzeugt keine zusätzlichen Belohnungen.
@@ -49,14 +49,14 @@ Erwartungswerte sind keine Auszahlungszusagen. Das Modell ignoriert unter andere
 
 | FAIR-PAY-Gesamtleistung | Gemeinschaftsfonds pro Tag | Maximal in 30 Tagen |
 |---|---:|---:|
-| Unter 1 PH/s (1.000 TH/s) | 0 PRL (Pausiert) | 0 PRL |
-| Ab 1 PH/s bis unter 50 PH/s | 3 PRL | 90 PRL |
+| Unter 5 PH/s (5.000 TH/s) | 0 PRL (Pausiert) | 0 PRL |
+| Ab 5 PH/s bis unter 50 PH/s | 3 PRL | 90 PRL |
 | 50–100 PH/s einschließlich | 5 PRL | 150 PRL |
 | Über 100 PH/s | 10 PRL | 300 PRL |
 
-Der Gemeinschaftsbonus beginnt ab 1.000 TH/s (1 PH/s) einschließlich und pausiert darunter. Maßgeblich ist die verifizierte mittlere FAIR-PAY-Gesamtleistung eines abgeschlossenen UTC-Tages ohne SOLO. Kurze Leistungsspitzen und rückwirkende Kürzungen bereits erworbener Ansprüche sind ausgeschlossen. Dies ändert weder Blockbelohnungen noch den separaten Leistungsbonus. Die Kampagne bleibt bis zur gesicherten Finanzierung und verifizierten Abrechnung deaktiviert.
+Der Gemeinschaftsbonus beginnt ab 5.000 TH/s (5 PH/s) einschließlich und pausiert darunter. Maßgeblich ist die verifizierte mittlere FAIR-PAY-Gesamtleistung eines abgeschlossenen UTC-Tages ohne SOLO. Kurze Leistungsspitzen und rückwirkende Kürzungen bereits erworbener Ansprüche sind ausgeschlossen. Dies ändert weder Blockbelohnungen noch den separaten Leistungsbonus. Die Kampagne bleibt bis zur gesicherten Finanzierung und verifizierten Abrechnung deaktiviert.
 
-Bei 1 PH/s erwartet das Referenzmodell über 30 Tage 21,64 PRL Gebühren gegenüber 90 PRL Gemeinschaftsbonus bei täglicher Auszahlung: 68,36 PRL Defizit vor Betriebskosten. Die Wahrscheinlichkeit mindestens eines Blocks liegt bei etwa 12,7 %.
+Bei 5 PH/s erwartet das Referenzmodell über 30 Tage 108,18 PRL Gebühren gegenüber 90 PRL Gemeinschaftsbonus bei täglicher Auszahlung: 18,18 PRL erwarteter Überschuss vor Betriebskosten. Die Wahrscheinlichkeit mindestens eines Blocks liegt bei etwa 49,2 %, die Finanzierung darf also nicht von einem rechtzeitigen Blockfund abhängen.
 
 Der Fonds wird unter berechtigten Teilnehmern gleichmäßig geteilt; keine Teilnehmer bedeutet keine Zuteilung. Höchste passende Stufe, nicht kumulativ. Kein automatischer Übertrag angenommen. Zusätzlich vorgeschlagene individuelle Leistungsboni:
 
@@ -73,7 +73,7 @@ Jede berechtigte Wallet über 500 TH/s erhält bei aktiver Kampagne und erfüllt
 | Berechtigte Wallets | Pool PH/s | Erwartete Blöcke/30 Tage | P(≥1 Block) | Gebühr PRL | Gemeinschaftsfonds PRL | Gebühr minus Fonds PRL |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10 | 0,150 | 0,020 | 2,01% | 3,25 | 0 | 3,25 |
-| 100 | 1,500 | 0,203 | 18,38% | 32,46 | 90 | -57,54 |
+| 100 | 1,500 | 0,203 | 18,38% | 32,46 | 0 | 32,46 |
 | 500 | 7,500 | 1,015 | 63,78% | 162,28 | 90 | 72,28 |
 | 1.000 | 15,000 | 2,031 | 86,88% | 324,55 | 90 | 234,55 |
 | 1.500 | 22,500 | 3,046 | 95,25% | 486,83 | 90 | 396,83 |
