@@ -1,7 +1,7 @@
 # LAJKTO FAIR PAY: Technical and Economic Whitepaper
 
-**Document version:** 1.3.0  
-**Date:** 30 November 2026  
+**Document version:** 1.4.0  
+**Date:** 3 December 2026  
 **Operator:** LAJKTO POOL  
 **Deployed FAIR PAY reward policy:** v0.7.2 (82.5/10/7.5)  
 **Separate SOLO reward policy:** v0.7.1 (0.25% fee)  
@@ -197,9 +197,14 @@ The deployed block policy remains 82.5% equal, 10% finder, 7.5% operator. Both p
 
 | Verified aggregate FAIR PAY rate | Planned shared fund/day | 30-day maximum at that tier |
 |---|---:|---:|
-| Below 50 PH/s | 3 PRL | 90 PRL |
+| Below 1 PH/s (1,000 TH/s) | 0 PRL (Paused) | 0 PRL |
+| 1 to below 50 PH/s | 3 PRL | 90 PRL |
 | 50–100 PH/s inclusive | 5 PRL | 150 PRL |
 | Above 100 PH/s | 10 PRL | 300 PRL |
+
+The shared bonus starts at 1,000 TH/s (1 PH/s), inclusive, and pauses below it. Use the verified average FAIR PAY hashrate for the completed UTC day, excluding SOLO. Short spikes and retroactive cancellation of earned rewards are excluded. This does not change standard block rewards or the separate performance bonus. The campaign remains disabled until funded and verified settlement is available.
+
+At 1 PH/s the reference model expects 21.64 PRL in operator fees over 30 days against 90 PRL for the shared fund if paid every day: a 68.36 PRL shortfall before costs. The probability of at least one pool block over 30 days is about 12.7%.
 
 The shared fund is one daily pool-wide budget, not an amount for each miner. Highest applicable tier only; at 50 PH/s the 5 PRL tier starts, at exactly 100 PH/s it remains 5 PRL. The 10 PRL tier is the ceiling. At the example valuation the 30-day limits are 3,330 / 5,550 / 11,100 CZK. With N eligible recipients, the nominal individual shared bonus is the daily budget divided by N, rounded down in grains; no participants means no allocation. No automatic carryover is assumed.
 
@@ -219,7 +224,7 @@ The following homogeneous 15 TH/s scenario uses no other operator income. Perfor
 
 | Qualified wallets | Pool PH/s | Expected blocks / 30 d | P(≥1 block) | Fee PRL | Shared fund PRL | Fee less fund PRL |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 0.150 | 0.020 | 2.01% | 3.25 | 90 | -86.75 |
+| 10 | 0.150 | 0.020 | 2.01% | 3.25 | 0 | 3.25 |
 | 100 | 1.500 | 0.203 | 18.38% | 32.46 | 90 | -57.54 |
 | 500 | 7.500 | 1.015 | 63.78% | 162.28 | 90 | 72.28 |
 | 1,000 | 15.000 | 2.031 | 86.88% | 324.55 | 90 | 234.55 |

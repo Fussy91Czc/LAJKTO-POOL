@@ -1,6 +1,6 @@
 # LAJKTO FAIR PAY: Technický a ekonomický whitepaper
 
-**Verze dokumentu:** 1.3.0 · **Datum:** 30. 11. 2026  
+**Verze dokumentu:** 1.4.0 · **Datum:** 3. 12. 2026  
 **Provozovatel:** LAJKTO POOL · **FAIR PAY:** v0.7.2 · **SOLO:** v0.7.1
 
 [Úplný anglický whitepaper](WHITEPAPER.md) · [Živý pool a pravidla](https://lajkto.eu/pool/prl/?mode=fairpay&lang=cs) · [API](API.md) · [Ověřitelný matematický model](fairpay_model.py)
@@ -131,9 +131,14 @@ Aktivní blokové odměny: 82,5 % rovný podíl, 10 % nálezce, 7,5 % pool. Ní�
 
 | Celkový ověřený výkon FAIR PAY | Společný fond denně | Maximálně za 30 dní v pásmu |
 |---|---:|---:|
-| Pod 50 PH/s | 3 PRL | 90 PRL |
+| Pod 1 PH/s (1 000 TH/s) | 0 PRL (Pozastaveno) | 0 PRL |
+| Od 1 PH/s do méně než 50 PH/s | 3 PRL | 90 PRL |
 | 50–100 PH/s včetně | 5 PRL | 150 PRL |
 | Nad 100 PH/s | 10 PRL | 300 PRL |
+
+Společný bonus se zapíná od 1 000 TH/s (1 PH/s) včetně a pod hranicí se pozastaví. Rozhoduje ověřený průměr výkonu FAIR PAY za uzavřený den UTC, bez SOLO. Krátká špička nestačí a pokles neruší už získané odměny. Běžné blokové odměny ani samostatný výkonnostní bonus se nemění. Kampaň zůstává vypnutá do zajištění financování a ověřeného vypořádání.
+
+Při 1 PH/s vychází v referenčním modelu za 30 dní očekávaná provize 21,64 PRL proti 90 PRL za fond při každodenní výplatě: schodek 68,36 PRL před náklady. Šance na alespoň jeden blok za 30 dní je asi 12,7 %.
 
 Společný fond je pro celý tým, ne pro každého. Od 50 PH/s včetně platí 5 PRL, při přesně 100 PH/s stále 5 PRL. Nejvyšší příslušné pásmo se nepřičítá k nižším. Při ilustrativním kurzu stojí měsíc 3 330 / 5 550 / 11 100 Kč. Podíl jednotlivce = denní fond / počet způsobilých účastníků, zaokrouhleno dolů v grains. Pokud nikdo nesplní podmínky, nic se nepřidělí; automatický převod zbytků do dalšího dne se nepředpokládá.
 
@@ -153,7 +158,7 @@ Homogenní model: každý těžař 15 TH/s, výkonnostní bonus nulový. Provize
 
 | Způsobilé peněženky | Pool PH/s | Očekávané bloky / 30 dní | Šance ≥1 blok | Provize PRL | Společný fond PRL | Provize po fondu PRL |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 0,150 | 0,020 | 2,01% | 3,25 | 90 | -86,75 |
+| 10 | 0,150 | 0,020 | 2,01% | 3,25 | 0 | 3,25 |
 | 100 | 1,500 | 0,203 | 18,38% | 32,46 | 90 | -57,54 |
 | 500 | 7,500 | 1,015 | 63,78% | 162,28 | 90 | 72,28 |
 | 1 000 | 15,000 | 2,031 | 86,88% | 324,55 | 90 | 234,55 |
