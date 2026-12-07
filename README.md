@@ -9,6 +9,11 @@ Official public mining-pool documentation, connection profiles and integration d
 
 This repository is dedicated to mining-pool operations and public statistics. It is not a coin source-code repository. Coin consensus code, wallet releases, token economics and private infrastructure are out of scope.
 
+## Software LAJKTO · katalog v této větvi
+
+**[Wallet](Wallet/README.md)** — PRL, BTC, LKCT, CATH a další peněženky.  
+**[Miner](Miner/README.md)** — vlastní těžební nástroje LAJKTO.
+
 ## Supported pools
 
 | Pool | Mining algorithm | Mining modes and fees | Minimum payout | Public API |
