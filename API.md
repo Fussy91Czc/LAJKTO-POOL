@@ -1,6 +1,6 @@
 # Public mining-pool API integration
 
-Last checked: 2026-11-29. Use [pools.json](pools.json) to discover endpoints and mining modes. The manifest contains configuration, not live hashrates, miner counts or block counts.
+Last checked: 2026-12-12. Use [pools.json](pools.json) to discover endpoints and mining modes. The manifest contains configuration, not live hashrates, miner counts or block counts.
 
 ## Dedicated listing APIs
 
@@ -15,15 +15,14 @@ Use HTTP GET without authentication. Poll no more often than every 30 seconds; l
 
 | Pool | Public JSON | Notes |
 |---|---|---|
-| MONERO | [PPLNS](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=pool) / [SOLO](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=solo) | Separate mode requests, H/s; no CORS header observed |
 | CATH | [POOL](https://lajkto.eu/pool/cath.php?data=stats&mode=pool&lang=en) / [SOLO](https://lajkto.eu/pool/cath.php?data=stats&mode=solo&lang=en) | Three algorithm lanes, localized display values; no CORS header observed |
 | PRL | [FAIR PAY](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en) / [SOLO](https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en) | Includes both modes, fees in basis points, string-valued metrics; no CORS header observed |
 
-These dashboard endpoints were observed returning HTTP 200 JSON. They do not have a dedicated stable normalized listing schema or documented cross-origin browser support. Use a server-side adapter and only extract aggregate public metrics. Do not copy wallet identifiers or worker names into a third-party directory. Do not assume all endpoints have identical field names or units.
+The CATH and PRL dashboard endpoints return JSON when operational. The retired XMR endpoints return HTTP 410 Gone and are not active monitoring sources. They do not have a dedicated stable normalized listing schema or documented cross-origin browser support. Use a server-side adapter and only extract aggregate public metrics. Do not copy wallet identifiers or worker names into a third-party directory. Do not assume all endpoints have identical field names or units.
 
 ## Metric rules
 
-- Hashrate: ABRS, LKCT and XMR aggregate listing/dashboard rate fields use H/s. CATH is per algorithm; never add different algorithms' rates to obtain a meaningful total. PRL: preserve native API rate representation and confirm the unit before normalizing.
+- Hashrate: ABRS and LKCT aggregate listing/dashboard rate fields use H/s. CATH is per algorithm; never add different algorithms' rates to obtain a meaningful total. PRL: preserve native API rate representation and confirm the unit before normalizing.
 - Miners: a count of reported wallets/miners is not a count of unique people. Across modes a miner can appear twice.
 - Fees: `fee_percent` and `pool_fee_percent` are percentage values; `fee_bps` uses basis points (750 = 7.5%, 25 = 0.25%).
 - Blocks: distinguish total found, pending, confirmed and orphaned. Never treat missing data as zero.
