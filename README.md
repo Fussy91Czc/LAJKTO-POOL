@@ -5,7 +5,7 @@ Official public mining-pool documentation, connection profiles and integration d
 **Pool website:** [lajkto.eu/pool](https://lajkto.eu/pool/)  
 **Machine-readable directory:** [pools.json](pools.json)  
 **Integration guide:** [API.md](API.md)  
-**Documentation release:** 1.0.0 · Verified 2026-11-29
+**Documentation status:** mainnet operator directory · reviewed 2026-12-12. Verify fee and payout terms against each live service before connecting.
 
 This repository is dedicated to mining-pool operations and public statistics. It is not a coin source-code repository. Coin consensus code, wallet releases, token economics and private infrastructure are out of scope.
 
@@ -15,11 +15,16 @@ This repository is dedicated to mining-pool operations and public statistics. It
 |---|---|---|---|---|
 | [ABRS](ABRS/README.md) | KAWPOW | PROP 3%; SOLO 2% | 10 ABRS | [Directory JSON](https://lajkto.eu/pool/abrs-stats.php) |
 | [LKCT](LKCT/README.md) | RandomX | PPLNS 3%; SOLO 2% | 20 LKCT | [Directory JSON](https://lajkto.eu/pool/lkct-stats.php) |
-| [MONERO (XMR)](MONERO/README.md) | RandomX | PPLNS 3%; SOLO 2% | 0.01 XMR | [PPLNS JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=pool) · [SOLO JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=solo) |
-| [CATH](CATH/README.md) | SHA-256d, Scrypt, RandomX | POOL 1%; SOLO 2% | 20 CATH | [POOL JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=pool) · [SOLO JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=solo) |
+| [CATH](CATH/README.md) | SHA-256d, Scrypt, RandomX | POOL 1%; SOLO 2% | **100 CATH on LAJKTO** | [POOL JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=pool) · [SOLO JSON](https://lajkto.eu/pool/cath.php?data=stats&mode=solo) |
 | [PRL (Pearl)](PRL/README.md) | Pearl mining | FAIR PAY 7.5%; SOLO 0.25% | FAIR PAY 0.5 PRL; SOLO direct coinbase | [FAIR PAY JSON](https://lajkto.eu/pool/prl/api.php?mode=fairpay&lang=en) · [SOLO JSON](https://lajkto.eu/pool/prl/api.php?mode=solo&lang=en) |
 
-Fees and thresholds are a verified configuration snapshot, not a promise that they never change. Read live API values where available.
+**Current network security:** LKCT protocol v17 and post-quantum consensus rules are active from mainnet block **100,000**; CATH post-quantum consensus rules are active from mainnet block **4,657**. Wallet-level protection may require migration of existing funds. [Official network and migration status](https://lajkto.eu/postquantum/).
+
+**Retired service:** the former LAJKTO XMR pool is no longer available. Its dashboard redirects and its JSON endpoints return **HTTP 410 Gone**. Historical documentation remains in [MONERO](MONERO/README.md), but XMR must not be advertised as an active LAJKTO pool.
+
+Additional published pool interfaces include [Deutsche e-Mark (DEM)](https://lajkto.eu/pool/dem.php) and [HRC](https://lajkto.eu/pool/hrc.php). Consult their live pages for currently supported modes and terms; they are not yet represented by the versioned directory manifest.
+
+Fees and thresholds are a configuration snapshot, not a promise that they never change. Read live API values where available.
 
 ## Stratum connections
 
@@ -29,19 +34,18 @@ All hosts below are `lajkto.eu`. Use the matching algorithm and mining mode.
 |---|---|---|
 | ABRS | 3333 | 3334 |
 | LKCT | 4450; 4452 (mobile PPLNS) | 4451 |
-| MONERO | 4444 | 4445 |
 | CATH | 43433 (SHA-256d), 43434 (Scrypt), 43435 (RandomX) | Same algorithm ports, SOLO mode selected by miner password |
 | PRL | 34100 (FAIR PAY) | 34110 |
 
-CATH testnet uses separate ports 43333–43335. Never mix testnet and mainnet. For miner connection profiles, mode selection and limitations, read each pool's documentation.
+CATH public mainnet ports are **43433 (SHA-256d)**, **43434 (Scrypt)** and **43435 (RandomX)**. Operator-only test networks, if used, must be kept separate. For miner connection profiles, mode selection and limitations, read each pool's documentation.
 
 ## Listing and monitoring integrations
 
-ABRS and LKCT have dedicated aggregate JSON endpoints with CORS enabled. MONERO, CATH and PRL currently expose dashboard JSON APIs; their links are documented for server-side integrations, not as a guaranteed stable normalized listing contract. See [API.md](API.md) for precise differences, fields and recommended polling.
+ABRS and LKCT have dedicated aggregate JSON endpoints with CORS enabled. CATH and PRL currently expose dashboard JSON APIs; their links are documented for server-side integrations, not as a guaranteed stable normalized listing contract. See [API.md](API.md) for precise differences, fields and recommended polling.
 
 - Public pool dashboard links, mining modes, fees and minimums.
 - Public block, payout and hashrate information where supported.
-- Official HiveOS import links for ABRS, LKCT, MONERO and PRL.
+- Official HiveOS import links for ABRS, LKCT and PRL.
 - Public API discovery manifest, with each coin in its own directory.
 - No miner credentials, wallet keys, private RPC access, private configuration, or server secrets.
 
