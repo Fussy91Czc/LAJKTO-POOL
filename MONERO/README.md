@@ -1,23 +1,11 @@
-# MONERO (XMR) mining pool
+# MONERO (XMR) LAJKTO POOL · retired service
 
-**Algorithm:** RandomX · **Operator:** LAJKTO POOL  
-[PPLNS dashboard](https://lajkto.eu/pool/xmr.php) · [SOLO dashboard](https://lajkto.eu/pool/xmr.php?mode=solo) · [API reference](API.md)
+**Status: RETIRED since 30 November 2026. Do not connect miners to the historical LAJKTO XMR endpoints.**
 
-| Mode | Stratum URL | Fee | Minimum payout | HiveOS |
-|---|---|---:|---:|---|
-| PPLNS | `stratum+tcp://lajkto.eu:4444` | 3% | 0.01 XMR | [JSON](https://lajkto.eu/pool/hiveos/lajkto-xmr-pplns.json) |
-| SOLO | `stratum+tcp://lajkto.eu:4445` | 2% | 0.01 XMR | [JSON](https://lajkto.eu/pool/hiveos/lajkto-xmr-solo.json) |
+The former XMR dashboard now redirects to the [active LAJKTO POOL index](https://lajkto.eu/pool/). Historical XMR JSON endpoints return **HTTP 410 Gone** with `pool_retired`; they do not represent an operational mining service.
 
-Use a valid XMR receiving address and RandomX-compatible mining software. PPLNS and SOLO have independent mining modes.
+The earlier RandomX PPLNS and SOLO connection profiles (ports 4444 and 4445), fee schedules and historical statistics are archived for reference only. They are **not current connection instructions**. Remove obsolete XMR profiles from automated miner configuration and from third-party pool directories.
 
-## Statistics and history
+The currently documented active services are listed in the [LAJKTO POOL directory](../README.md) and [machine-readable manifest](../pools.json).
 
-- [PPLNS statistics JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=pool)
-- [SOLO statistics JSON](https://lajkto.eu/pool/xmr-data.php?type=pool&mode=solo)
-- [Node/backend status](https://lajkto.eu/pool/xmr-api.php)
-- [PPLNS block data](https://lajkto.eu/pool/xmr-data.php?type=blocks&mode=pool&limit=5) · [SOLO block data](https://lajkto.eu/pool/xmr-data.php?type=blocks&mode=solo&limit=5)
-- Dashboard shows hashrate history, block statistics, payout history, wallet lookup and miner performance.
-
-Server-side listing services can request the public mode-specific JSON. There is not yet a dedicated combined directory endpoint with verified CORS for XMR.
-
-[API reference](API.md) · [All pools](../README.md)
+[Historical API status](API.md)
